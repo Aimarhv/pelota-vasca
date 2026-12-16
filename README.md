@@ -6,13 +6,19 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 
 ## Características
 
-- Trinquete con perspectiva: frontis, chapa, galería con rejillas, focos y líneas de cancha.
+- Trinquete con perspectiva: frontis, chapa, galería con rejillas, **público** que reacciona a cada tanto, **tejadillo** sobre la galería (la pelota rebota y sigue en juego), focos y líneas de cancha.
 - **Campeonato** con cuatro rivales de dificultad creciente (Mikel ★, Amaia ★★, Iñaki ★★★ y Txapeldun ★★★★): el primero falla y se coloca mal a menudo, el último apenas falla y reacciona al instante. El progreso se guarda en el navegador.
 - **Partido rápido** contra cualquier rival y **dos jugadores** en el mismo teclado (solo en ordenador; en el móvil el botón aparece en gris, usa el modo online).
 - **Online con un amigo**, cada uno en su móvil u ordenador, con un código de 4 letras o un enlace.
 - Golpeo con tres fuerzas: **suave (dejada)**, **normal** y **fuerte**.
 - Efectos: cámara lenta al ganar el tanto, destellos, sacudida de cámara, polvo, marcador animado y sonido procedural con murmullo del público y un pad suave de fondo (sin archivos de audio).
+
+- **Euskera y castellano** (botón EUS/ES; se detecta el idioma del navegador). *Las traducciones al euskera están pendientes de revisión.*
+- **Dificultad** fácil / normal / difícil en el partido rápido.
+- **Estadísticas** al terminar (golpes, fuertes, dejadas, intercambio más largo y récord).
+- **Música y efectos** se activan por separado; en el móvil vibra al golpear y mantiene la pantalla encendida.
 - Funciona en ordenador y móvil (joystick y botón táctiles).
+- **Instalable como app** (PWA, pantalla completa) y botón de pantalla completa.
 
 | Partido | Móvil |
 |---|---|
@@ -25,7 +31,7 @@ Los dos pelotaris golpean la pelota contra el frontis por turnos.
 **Pierdes el tanto si:**
 
 - la pelota bota antes de tocar el frontis;
-- toca la banda roja de abajo (chapa) o la banda roja de arriba (fuera);
+- toca la parte gris/roja de abajo (chapa) o cualquier parte de la franja de arriba, blanca, roja o gris (fuera);
 - bota antes de la línea corta;
 - no la devuelves antes del segundo bote.
 
