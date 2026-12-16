@@ -315,7 +315,8 @@ let BG=null;
 const P=(x,y,z)=>{const d=CAMZ-z,s=V.F/d;return{x:V.cx+x*s,y:V.hy-(y-CAMY)*s,s}};
 /* Límite lateral de los jugadores: cerca de la cámara la pista es más ancha que la pantalla (móviles estrechos), así que nadie puede salirse del encuadre */
 function xLim(z){const d=CAMZ-z;let h=(V.w/2-30)*d/V.F;if(GM.vs==='net-host'||GM.vs==='net-guest')h=Math.min(h,d/2.7-.5);return Math.max(.8,Math.min(HW-.4,h))}
-function resize(){setTimeout(()=>{try{placeCtl()}catch(e){}},50);
+function resize(){for(const ms of[50,250,600])setTimeout(()=>{try{placeCtl()}catch(e){}},ms); // varias pasadas: al girar el móvil el layout tarda en asentarse
+
  V.dpr=Math.min(window.devicePixelRatio||1,2);V.w=innerWidth;V.h=innerHeight;
  cv.width=Math.round(V.w*V.dpr);cv.height=Math.round(V.h*V.dpr);
  V.hy=V.h*(V.w<V.h?.36:.30);V.F=Math.min(1.73*(V.h-V.hy),V.w*1.35);V.cx=V.w/2;
@@ -1132,7 +1133,7 @@ addEventListener('keydown',e=>{if(GM.mode==='replay'){endReplay();e.preventDefau
 addEventListener('keyup',e=>{K[e.code]=false;if(e.code in HITK){let i=HITK[e.code];if(GM.vs!=='2p'||e.code==='Space')i=0;releaseHit(i)}});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;IN[0].down=IN[1].down=false;pause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);else if(GM.pl.length&&GM.mode!=='menu')wakeOn()});
-addEventListener('resize',resize);
+addEventListener('resize',resize);addEventListener('orientationchange',resize);
 addEventListener('contextmenu',e=>e.preventDefault());
 if('ontouchstart' in window||matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 const PHONE=matchMedia('(pointer:coarse)').matches||matchMedia('(hover:none)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); // móvil/tablet (también con S Pen)
