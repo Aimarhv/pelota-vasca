@@ -304,7 +304,10 @@ function buildBG(){
  c.stroke();
  const yb=y=>P(0,y,0).y;
  c.fillStyle='#8e949a';c.fillRect(fa.x,yb(H),fw,yb(7.25)-yb(H));
- c.save();c.fillStyle='rgba(30,33,37,.5)';c.font='700 '+Math.max(9,s0*.3)+'px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';try{c.letterSpacing=Math.max(2,s0*.12)+'px'}catch(e){}c.fillText('PELOTA VASCA  ·  ESKU PILOTA',V.cx,(yb(H)+yb(7.25))/2);c.restore();
+ c.save();c.fillStyle='rgba(30,33,37,.5)';c.font='700 '+Math.max(9,s0*.3)+'px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';try{c.letterSpacing=Math.max(2,s0*.12)+'px'}catch(e){}{const tx='PELOTA VASCA  ·  ESKU PILOTA',bh=yb(7.25)-yb(H);let fs=Math.max(7,Math.min(s0*.3,bh*.7)),ls=Math.max(1,fs*.35);
+  const fit=()=>{c.font='700 '+fs+'px Oswald,sans-serif';try{c.letterSpacing=ls+'px'}catch(e){}return c.measureText(tx).width};
+  for(let k=0;k<12&&fit()>fw*.86;k++){fs*=.92;ls*=.9}
+  c.fillText(tx,V.cx+ls/2,(yb(H)+yb(7.25))/2)}c.restore();
  c.fillStyle='#b3261e';c.fillRect(fa.x,yb(7.25),fw,yb(6.3)-yb(7.25));
  c.fillStyle='rgba(235,235,230,.85)';c.fillRect(fa.x,yb(6.3),fw,yb(6.12)-yb(6.3));
  const tt=yb(TIN);
