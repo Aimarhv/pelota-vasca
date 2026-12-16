@@ -31,7 +31,7 @@ Los dos pelotaris golpean la pelota contra el frontis por turnos.
 **Pierdes el tanto si:**
 
 - la pelota bota antes de tocar el frontis;
-- toca la parte gris/roja de abajo (chapa) o cualquier parte de la franja de arriba, blanca, roja o gris (fuera);
+- toca la parte gris/roja de abajo (chapa) cualquier parte de la franja de arriba, blanca, roja o gris, o el techo (fuera);
 - bota antes de la línea corta;
 - no la devuelves antes del segundo bote.
 
