@@ -124,6 +124,7 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 #tutBtns{display:flex;flex-direction:column;gap:12px;align-items:center}
 @media (max-height:520px){#tutBtns{flex-direction:row;gap:10px}.tutc{width:min(88vw,560px);padding:10px 18px}.tutc svg{width:110px;padding:3px}.tutc h3{margin:6px 0 2px}.tutc p{margin:2px 0;font-size:13px;line-height:1.35}#tutDots{margin-top:6px}#tut.screen{gap:8px;padding:6px}}
 @media (max-height:520px){#banner{top:30%}#rpl{bottom:14%}#netw{top:56px}}
+@media (max-height:520px){#ctl{gap:4px;top:max(6px,env(safe-area-inset-top))}#ctl button{width:30px!important;min-width:30px!important;height:30px!important;padding:0!important;font-size:12px;border-radius:6px}#hitbtn{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -672,7 +673,7 @@ function placeCtl(){ // en móvil vertical: botones pegados al borde derecho y m
   bd.style.transform='scale('+s+')';bd.style.transformOrigin='top left';hd.style.justifyContent='';hd.style.paddingRight=''}
  else if(matchMedia('(max-height:520px)').matches&&bd.offsetWidth>0&&c.offsetWidth>0){
   // horizontal: el marcador va pegado a los botones (como en vertical), arriba a la derecha
-  bd.style.transform='';bd.style.transformOrigin='top right';hd.style.justifyContent='flex-end';
+  bd.style.transform='scale('+Math.max(.42,Math.min(.55,innerHeight/720)).toFixed(3)+')';bd.style.transformOrigin='top right';hd.style.justifyContent='flex-end';
   hd.style.paddingRight=Math.max(8,innerWidth-c.getBoundingClientRect().left+8)+'px'}
  else{bd.style.transform='';bd.style.transformOrigin='';hd.style.justifyContent='';hd.style.paddingRight=''}}
 function updateHUD(){requestAnimationFrame(placeCtl);setTimeout(placeCtl,120);
