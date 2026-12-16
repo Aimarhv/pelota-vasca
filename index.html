@@ -291,9 +291,9 @@ function buildBG(){
    sideBand(c,x,0,1.3,0,ZF,'#23272b');
    for(let z=.3;z<ZF;z+=.3)line3(c,P(x,.1,z),P(x,1.2,z),'rgba(0,0,0,.55)',1);
    sideBand(c,x,1.3,1.5,0,ZF,'#6d7277');
-   const bp=P(x,3.2,8),r=bp.s;c.fillStyle='#c9a24a';c.beginPath();c.ellipse(bp.x,bp.y,.28*r,.55*r,0,0,6.283);c.fill();
-   c.fillStyle='#1a3d2c';c.beginPath();c.ellipse(bp.x,bp.y,.2*r,.42*r,0,0,6.283);c.fill();
   }else{
+   const bp=P(x,3.4,8),r=bp.s;c.fillStyle='#c9a24a';c.beginPath();c.ellipse(bp.x,bp.y,.28*r,.55*r,0,0,6.283);c.fill();
+   c.fillStyle='#1a3d2c';c.beginPath();c.ellipse(bp.x,bp.y,.2*r,.42*r,0,0,6.283);c.fill();
    sideBand(c,x,0,TIN,0,ZF,'#2e353a');line3(c,P(x,TIN,0),P(x,TIN,ZF),'rgba(235,235,230,.7)',1.5);
   }
  }
@@ -411,7 +411,7 @@ const GM={mode:'menu',vs:'cpu',rival:RIVALS[0],rivalIdx:0,camp:false,target:8,sc
  ball:{x:0,y:1,z:10,vx:0,vy:0,vz:0,phase:'serve',last:-1,bounces:0,serve:false},
  pl:[],trail:[],parts:[],rings:[],ctrl:[0,0],lastWin:-1,rallyHits:0,shake:0};
 const IN=[{ix:0,iy:0,hit:false,down:false,ch:0,pow:.45},{ix:0,iy:0,hit:false,down:false,ch:0,pow:.45}];
-const NAMES=['Tú','CPU'];GM.cheerT=-9;GM.marks=[];GM.st={hits:[0,0],strong:[0,0],drop:[0,0],best:0};GM.slow=0;GM.flash=0;GM.flashCol='255,255,255';GM.punch=0;GM.wflash=[];GM.motes=[];for(let k=0;k<46;k++)GM.motes.push({x:rnd(-4,4),y:rnd(.5,7),z:rnd(1,L),vx:rnd(-.1,.1),vy:rnd(-.05,.12)});
+const NAMES=['Tú','CPU'];GM.cheerT=-9;GM.groanT=-9;GM.marks=[];GM.st={hits:[0,0],strong:[0,0],drop:[0,0],best:0};GM.slow=0;GM.flash=0;GM.flashCol='255,255,255';GM.punch=0;GM.wflash=[];GM.motes=[];for(let k=0;k<46;k++)GM.motes.push({x:rnd(-4,4),y:rnd(.5,7),z:rnd(1,L),vx:rnd(-.1,.1),vy:rnd(-.05,.12)});
 function mkPlayer(col,spd,reach){return{x:0,z:10,vx:0,vz:0,swing:0,cool:0,col,spd,reach,face:0,step:0,pw:.45,dust:0}}
 /* Rival ajustado a la dificultad elegida (0 fácil · 1 normal · 2 difícil); el campeonato siempre va en normal */
 function mkRival(i,d){
@@ -490,11 +490,11 @@ function award(w,reason){
  if(GM.mode!=='rally')return;
  GM.score[w]++;GM.server=w;GM.mode='point';GM.timer=2;GM.faults=0;GM.ball.phase='dead';GM.slow=.5;GM.flash=.3;GM.flashCol=w===0?'255,60,50':'60,110,255';GM.punch=1;GM.shake=.8;
  const pe=$('pt'+w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop');NET.send({k:'pt',w});
- GM.cheerT=GM.t;GM.st.best=Math.max(GM.st.best,GM.rallyHits);
+ if(w===0||GM.vs==='2p')GM.cheerT=GM.t;else GM.groanT=GM.t;GM.st.best=Math.max(GM.st.best,GM.rallyHits);
  if(w===0&&GM.vs!=='2p')buzz([40,40,40]);else if(w===1&&GM.vs==='cpu')buzz(70);
  if(GM.vs==='net-host'){say.noNet=1;say(w===0?'pt_you':'pt_friend',false,reason);say.noNet=0;NET.send({k:'say',key:w===1?'pt_you':'pt_friend',small:false,sub:reason})}
  else say(w===0||GM.vs==='2p'?(GM.vs==='2p'?'pt_j':'pt_you'):'pt_rival',false,reason,w+1);
- Sfx.point();Sfx.cheer();if(w===0||GM.vs==='2p')Sfx.vamos();updateHUD();
+ Sfx.point();updateHUD();
 }
 function say(key,small,sub,a){
  if(NET.role==='host'&&!say.noNet)NET.send({k:'say',key,small,sub,a});
@@ -552,7 +552,7 @@ function serveBall(s){
 function startMatch(opts){
  initAudio();
  GM.vs=opts.vs;GM.camp=!!opts.camp;GM.rivalIdx=opts.idx||0;GM.rival=mkRival(GM.rivalIdx,opts.camp?1:(opts.diff!=null?opts.diff:S.diff));
- GM.st={hits:[0,0],strong:[0,0],drop:[0,0],best:0};GM.marks.length=0;GM.cheerT=-9;wakeOn();GM.target=opts.vs==='cpu'?GM.rival.target:8;
+ GM.st={hits:[0,0],strong:[0,0],drop:[0,0],best:0};GM.marks.length=0;GM.cheerT=-9;GM.groanT=-9;wakeOn();GM.target=opts.vs==='cpu'?GM.rival.target:8;
  GM.score=[0,0];GM.server=0;GM.faults=0;GM.parts.length=0;GM.rings.length=0;
  GM.pl=[mkPlayer('#b3261e',6.1,1.6),mkPlayer('#2250a8',opts.vs==='cpu'?GM.rival.spd:6.1,opts.vs==='cpu'?GM.rival.reach:1.6)];
  NAMES[0]=opts.vs==='2p'?t('p1'):t('you');NAMES[1]=opts.vs==='2p'?t('p2'):opts.vs==='net-host'?t('friend'):GM.rival.n;
@@ -761,16 +761,16 @@ function drawBall(b){
 }
 /* Público: grada alta en la pared izquierda, en penumbra y tras una red */
 function drawCrowd(){
- const k=clamp(1-(GM.t-GM.cheerT)/2.4,0,1),x=-HW,c=cx,ZE=L+3;
+ const k=clamp(1-(GM.t-GM.cheerT)/2.4,0,1),gk=clamp(1-(GM.t-GM.groanT)/2.4,0,1),x=-HW,c=cx,ZE=L+3;
  poly(c,[P(x,1.6,0),P(x,3.3,0),P(x,3.3,ZE),P(x,1.6,ZE)],'rgba(6,5,5,.72)');
  for(const row of[{y:2.0,o:0,a:.95},{y:2.85,o:.55,a:.8}]){
   let i=0;for(let z=1+row.o;z<ZE-1;z+=1.15,i++){
-   const up=Math.sin(GM.t*1.5+i*1.9)*.012+k*Math.abs(Math.sin(GM.t*8+i*2.3))*.1,col=['#2a2220','#1f2a3a','#3a1f1f','#26332a','#33302a'][(i+(row.y>2.5?2:0))%5];
+   const up=Math.sin(GM.t*1.5+i*1.9)*.012+k*Math.abs(Math.sin(GM.t*8+i*2.3))*.1-gk*.07,col=['#2a2220','#1f2a3a','#3a1f1f','#26332a','#33302a'][(i+(row.y>2.5?2:0))%5];
    const b=P(x,row.y+up,z),s=b.s,hd=P(x,row.y+.5+up,z);
    c.globalAlpha=row.a;
    if(k>.05){c.strokeStyle=col;c.lineWidth=.07*s;c.lineCap='round';c.beginPath();c.moveTo(b.x-.18*s,b.y-.2*s);c.lineTo(b.x-.26*s,b.y-.62*s*k-.2*s);c.moveTo(b.x+.18*s,b.y-.2*s);c.lineTo(b.x+.26*s,b.y-.62*s*k-.2*s);c.stroke()}
    c.fillStyle=col;c.beginPath();c.ellipse(b.x,b.y-.12*s,.27*s,.3*s,0,Math.PI,0);c.fill();c.fillRect(b.x-.27*s,b.y-.14*s,.54*s,.2*s);
-   c.fillStyle='#5a4538';c.beginPath();c.arc(hd.x,hd.y+.1*s,.13*s,0,6.283);c.fill();
+   c.fillStyle='#5a4538';c.beginPath();c.arc(hd.x+Math.sin(GM.t*7+i*1.7)*.09*s*gk,hd.y+.1*s+.05*s*gk,.13*s,0,6.283);c.fill();
    c.globalAlpha=1}}
  // red por delante y barandilla naranja
  c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=1;c.beginPath();
@@ -881,7 +881,7 @@ function netMsg(m){
   else if(m.n==='floor'){for(let k=0;k<4;k++)GM.parts.push({x:bx,y:.1,z:bz,vx:rnd(-1,1),vy:rnd(.5,1.8),vz:rnd(-1,1),life:.4,c:'#d8d0b8'})}
  }
  else if(m.k==='say')say(m.key,m.small,m.sub,m.a);
- else if(m.k==='pt'){GM.flash=.3;GM.flashCol=m.w===1?'60,110,255':'255,60,50';GM.punch=1;GM.shake=.8;GM.cheerT=GM.t;buzz(m.w===1?[40,40,40]:70);Sfx.cheer();if(m.w===1)Sfx.vamos();const pe=$('pt'+m.w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop')}
+ else if(m.k==='pt'){GM.flash=.3;GM.flashCol=m.w===1?'60,110,255':'255,60,50';GM.punch=1;GM.shake=.8;if(m.w===1)GM.cheerT=GM.t;else GM.groanT=GM.t;buzz(m.w===1?[40,40,40]:70);const pe=$('pt'+m.w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop')}
  else if(m.k==='end'){
   GM.mode='end';GM.score=m.sc;updateHUD();const w=m.w===1;$('sub').classList.add('hidden');
   $('endT').textContent=w?t('e_youwin'):t('e_friendwins');$('endS').textContent=m.sc[0]+' — '+m.sc[1];$('endD').textContent=w?t('d_friendlost'):t('d_friendwon');
