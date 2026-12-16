@@ -20,6 +20,10 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - **Música y efectos** se activan por separado; en el móvil vibra al golpear y mantiene la pantalla encendida.
 - Funciona en ordenador y móvil (joystick y botón táctiles).
 - **Tutorial** de 3 pasos la primera vez, **repetición en cámara lenta** de los rallies largos y marca de bote más visible.
+- **Modo entrenamiento**: solo contra el frontis, con racha de golpes y récord.
+- **Ajustes**: música, efectos, vibración, idioma, repeticiones, calidad gráfica (modo ahorro a 30 fps), modo zurdo y tamaño de los controles táctiles.
+- **Tu pelotari**: elige nombre y color de faja y txapela.
+- **Logros y estadísticas**: 12 logros (txapeldun, imbatible, racha de 30…) y totales de partidos, golpes y tantos.
 - **Online más robusto**: aviso de conexión inestable, botón Reintentar y compartir enlace.
 - **Instalable como app** (PWA, pantalla completa): botón "Instalar como app" en el menú cuando el navegador lo permite, y botón de pantalla completa.
 
