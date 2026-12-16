@@ -242,6 +242,10 @@ const Sfx={
  point(){if(!AC)return;const t=AC.currentTime;crowdG.gain.cancelScheduledValues(t);crowdG.gain.setValueAtTime(crowdG.gain.value,t);
   crowdG.gain.linearRampToValueAtTime(.25,t+.35);crowdG.gain.exponentialRampToValueAtTime(.07,t+2.6);tone(660,880,.18,.12,'triangle')},
  fault(){tone(220,160,.3,.25,'sawtooth')},
+ cheer(){if(!AC)return; // ovación del público: rugido con formantes + palmas
+  [[650,.5],[1050,.4],[1650,.25]].forEach(([f,g],i)=>setTimeout(()=>noiseHit(1.9,f,1.1,.8*g,'bandpass'),i*60));
+  for(let i=0;i<26;i++)setTimeout(()=>noiseHit(.04,2200+Math.random()*1500,.9,.22+Math.random()*.15,'bandpass',(Math.random()-.5)*1.4),250+i*55+Math.random()*40)},
+ vamos(){try{if(!S.sfx||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance('¡Vamos!');u.lang='es-ES';u.pitch=.7;u.rate=1.15;u.volume=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},
  win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f,.4,.2,'triangle'),i*140))}
 };
 /* ===== 4. VISTA (proyección con perspectiva) ===== */
@@ -490,7 +494,7 @@ function award(w,reason){
  if(w===0&&GM.vs!=='2p')buzz([40,40,40]);else if(w===1&&GM.vs==='cpu')buzz(70);
  if(GM.vs==='net-host'){say.noNet=1;say(w===0?'pt_you':'pt_friend',false,reason);say.noNet=0;NET.send({k:'say',key:w===1?'pt_you':'pt_friend',small:false,sub:reason})}
  else say(w===0||GM.vs==='2p'?(GM.vs==='2p'?'pt_j':'pt_you'):'pt_rival',false,reason,w+1);
- Sfx.point();updateHUD();
+ Sfx.point();Sfx.cheer();if(w===0||GM.vs==='2p')Sfx.vamos();updateHUD();
 }
 function say(key,small,sub,a){
  if(NET.role==='host'&&!say.noNet)NET.send({k:'say',key,small,sub,a});
@@ -755,23 +759,25 @@ function drawBall(b){
  cx.strokeStyle='rgba(20,14,8,.7)';cx.lineWidth=Math.max(1,r*.16);cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.stroke();
  cx.strokeStyle='rgba(120,90,50,.6)';cx.lineWidth=Math.max(.8,r*.1);cx.beginPath();cx.arc(p.x,p.y,r*.62,.6,2.4);cx.stroke();
 }
-/* Público en la galería de la izquierda: respira y salta cuando hay tanto */
-const CROWD=[];for(let i=0;i<13;i++)CROWD.push({z:1+i*1.4,c:['#3a2f2a','#2b3a55','#5a2a2a','#3b4a3a','#4a4036','#222a33'][i%6],b:i%3===1,ph:i*1.7,h:.5+((i*37)%10)/100});
+/* Público: grada alta en la pared izquierda, en penumbra y tras una red */
 function drawCrowd(){
- const k=clamp(1-(GM.t-GM.cheerT)/2.4,0,1),x=-HW-.3,c=cx;
- for(const q of CROWD){
-  const up=Math.sin(GM.t*1.6+q.ph)*.012+k*Math.abs(Math.sin(GM.t*9+q.ph))*.15;
-  const p=P(x,q.h+up,q.z),s=p.s,hd=P(x,q.h+.5+up,q.z);
-  if(k>.05){c.strokeStyle=q.c;c.lineWidth=.09*s;c.lineCap='round';c.beginPath();
-   c.moveTo(p.x-.2*s,p.y+.08*s);c.lineTo(p.x-.32*s,p.y-.28*s*k);c.moveTo(p.x+.2*s,p.y+.08*s);c.lineTo(p.x+.32*s,p.y-.28*s*k);c.stroke()}
-  c.fillStyle=q.c;rr(c,p.x-.25*s,p.y-.04*s,.5*s,(q.h+.04)*s,.14*s);c.fill();
-  c.fillStyle='#c98f66';c.beginPath();c.arc(hd.x,hd.y,.14*s,0,6.283);c.fill();
-  if(q.b){c.fillStyle='#14100c';c.beginPath();c.ellipse(hd.x+.01*s,hd.y-.1*s,.2*s,.065*s,-.06,0,6.283);c.fill()}
- }
- // rejilla por delante del público
- c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=1;c.beginPath();
- for(let z=.3;z<L+5;z+=.3){const a=P(-HW,.1,z),b=P(-HW,1.2,z);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}
+ const k=clamp(1-(GM.t-GM.cheerT)/2.4,0,1),x=-HW,c=cx,ZE=L+3;
+ poly(c,[P(x,1.6,0),P(x,3.3,0),P(x,3.3,ZE),P(x,1.6,ZE)],'rgba(6,5,5,.72)');
+ for(const row of[{y:2.0,o:0,a:.95},{y:2.85,o:.55,a:.8}]){
+  let i=0;for(let z=1+row.o;z<ZE-1;z+=1.15,i++){
+   const up=Math.sin(GM.t*1.5+i*1.9)*.012+k*Math.abs(Math.sin(GM.t*8+i*2.3))*.1,col=['#2a2220','#1f2a3a','#3a1f1f','#26332a','#33302a'][(i+(row.y>2.5?2:0))%5];
+   const b=P(x,row.y+up,z),s=b.s,hd=P(x,row.y+.5+up,z);
+   c.globalAlpha=row.a;
+   if(k>.05){c.strokeStyle=col;c.lineWidth=.07*s;c.lineCap='round';c.beginPath();c.moveTo(b.x-.18*s,b.y-.2*s);c.lineTo(b.x-.26*s,b.y-.62*s*k-.2*s);c.moveTo(b.x+.18*s,b.y-.2*s);c.lineTo(b.x+.26*s,b.y-.62*s*k-.2*s);c.stroke()}
+   c.fillStyle=col;c.beginPath();c.ellipse(b.x,b.y-.12*s,.27*s,.3*s,0,Math.PI,0);c.fill();c.fillRect(b.x-.27*s,b.y-.14*s,.54*s,.2*s);
+   c.fillStyle='#5a4538';c.beginPath();c.arc(hd.x,hd.y+.1*s,.13*s,0,6.283);c.fill();
+   c.globalAlpha=1}}
+ // red por delante y barandilla naranja
+ c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth=1;c.beginPath();
+ for(let z=0;z<ZE;z+=.3){const a=P(x,1.6,z),b=P(x,3.3,z);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}
+ for(const y of[2.1,2.6,3.0]){const a=P(x,y,0),b=P(x,y,ZE);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)}
  c.stroke();
+ line3(c,P(x,1.6,0),P(x,1.6,ZE),'#c9652a',2.5);line3(c,P(x,3.3,0),P(x,3.3,ZE),'rgba(201,101,42,.8)',2);
 }
 function drawMarks(){
  for(let i=GM.marks.length-1;i>=0;i--){const m=GM.marks[i],age=(GM.t-m.t0)/26;
@@ -785,7 +791,7 @@ function render(){
  if(GM.shake>0)cx.translate(rnd(-1,1)*GM.shake*5,rnd(-1,1)*GM.shake*5);
  if(GM.punch>0){const z=1+GM.punch*.035;cx.translate(V.w/2,V.h/2);cx.scale(z,z);cx.translate(-V.w/2,-V.h/2)}
  for(const f of GM.wflash){const p=P(f.x,f.y,0),k=f.t/.3,gr=cx.createRadialGradient(p.x,p.y,2,p.x,p.y,p.s*(1.2+k*1.6));gr.addColorStop(0,'rgba(255,245,220,'+(.55*f.a*(1-k))+')');gr.addColorStop(1,'rgba(255,245,220,0)');cx.fillStyle=gr;cx.fillRect(p.x-p.s*3,p.y-p.s*3,p.s*6,p.s*6)}
- drawMarks();
+ drawMarks();drawCrowd();
  const b=GM.ball,live=GM.pl.length>0;
  // marcador de caída: ayuda a anticipar dónde golpear
  if(live&&GM.mode==='rally'&&b.phase==='live'&&b.last>=0&&(GM.vs==='2p'||(GM.vs==='net-guest'?b.last===0:b.last===1))){
@@ -875,7 +881,7 @@ function netMsg(m){
   else if(m.n==='floor'){for(let k=0;k<4;k++)GM.parts.push({x:bx,y:.1,z:bz,vx:rnd(-1,1),vy:rnd(.5,1.8),vz:rnd(-1,1),life:.4,c:'#d8d0b8'})}
  }
  else if(m.k==='say')say(m.key,m.small,m.sub,m.a);
- else if(m.k==='pt'){GM.flash=.3;GM.flashCol=m.w===1?'60,110,255':'255,60,50';GM.punch=1;GM.shake=.8;GM.cheerT=GM.t;buzz(m.w===1?[40,40,40]:70);const pe=$('pt'+m.w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop')}
+ else if(m.k==='pt'){GM.flash=.3;GM.flashCol=m.w===1?'60,110,255':'255,60,50';GM.punch=1;GM.shake=.8;GM.cheerT=GM.t;buzz(m.w===1?[40,40,40]:70);Sfx.cheer();if(m.w===1)Sfx.vamos();const pe=$('pt'+m.w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop')}
  else if(m.k==='end'){
   GM.mode='end';GM.score=m.sc;updateHUD();const w=m.w===1;$('sub').classList.add('hidden');
   $('endT').textContent=w?t('e_youwin'):t('e_friendwins');$('endS').textContent=m.sc[0]+' — '+m.sc[1];$('endD').textContent=w?t('d_friendlost'):t('d_friendwon');
