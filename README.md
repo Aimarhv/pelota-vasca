@@ -13,6 +13,7 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - Golpeo con tres fuerzas: **suave (dejada)**, **normal** y **fuerte**.
 - Efectos: cámara lenta al ganar el tanto, destellos, sacudida de cámara, polvo, marcador animado y sonido procedural con murmullo del público y un pad suave de fondo (sin archivos de audio).
 
+- Pantalla de carga con la pelota rebotando en el frontis.
 - **Euskera y castellano** (botón EUS/ES; se detecta el idioma del navegador). *Las traducciones al euskera están pendientes de revisión.*
 - **Dificultad** fácil / normal / difícil en el partido rápido.
 - **Estadísticas** al terminar (golpes, fuertes, dejadas, intercambio más largo y récord).
