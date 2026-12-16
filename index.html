@@ -103,8 +103,12 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
  #ctl{top:max(8px,env(safe-area-inset-top))}
  #hitbtn{width:92px;height:92px;bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+#menu .mrow{display:flex;gap:10px;width:min(86vw,360px)}
+.cs{display:block;font-size:12px;font-weight:400;letter-spacing:.12em;margin-top:2px;opacity:.9}@media (max-height:520px){.cs{display:inline;margin:0 0 0 8px}}
+.tile{flex:1;min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:8px;border:2px solid #2d1c0e;cursor:pointer;font-family:'Oswald',sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);background:linear-gradient(#7a4a26,#4e2d15);box-shadow:0 3px 0 #1d1006,0 6px 10px rgba(0,0,0,.4)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 #1d1006}.tile i{font-style:normal;font-size:20px;line-height:1}.tile.hidden{display:none}.tile:disabled{opacity:.4;filter:grayscale(.6);cursor:default}.tile .nk{font-size:9px;letter-spacing:.04em}
 #menu .btn,#menu .btn.small{width:min(86vw,360px);min-height:62px;padding:12px 20px;font-size:clamp(15px,3.4vw,22px);display:flex;flex-direction:column;align-items:center;justify-content:center}
-@media (max-height:520px){#menu .btn,#menu .btn.small{width:min(60vw,320px);min-height:38px;padding:6px 16px;font-size:16px}}
+@media (max-height:520px){#menu .btn,#menu .btn.small{width:min(60vw,320px);min-height:38px;padding:6px 16px;font-size:16px}#menu .mrow{width:min(60vw,320px);gap:6px}.tile{min-height:42px;flex-direction:row;gap:6px;font-size:11px;padding:4px 6px}.tile i{font-size:16px}.tile .nk{display:none!important}}
 .tools{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px;z-index:11}
 .tools button,#ctl button{font-family:inherit;min-width:40px;height:40px;padding:0 10px;border-radius:8px;border:2px solid #2d1c0e;color:var(--cream);font-size:16px;cursor:pointer;background:linear-gradient(var(--wood2),var(--wood));box-shadow:0 3px 0 #2d1c0e}
 .tools button{font-weight:700;font-size:15px;letter-spacing:.06em}
@@ -137,10 +141,12 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
  <div style="height:6px"></div>
  <button class="btn red" id="bCamp" data-t="m_camp">Campeonato</button>
  <button class="btn" id="bQuick" data-t="m_quick">Partido rápido</button>
- <button class="btn" id="b2p"><span data-t="m_2p">Dos jugadores</span><small class="nk" data-t="m_nk">solo en ordenador</small></button>
  <button class="btn" id="bOnline" data-t="m_online">Online con un amigo</button>
- <button class="btn small" id="bHow" data-t="m_how">Cómo se juega</button>
- <button class="btn small hidden" id="bInstall" data-t="m_install">Instalar como app</button>
+ <div class="mrow">
+  <button class="tile" id="b2p"><i>👥</i><span data-t="m_2p">Dos jugadores</span><small class="nk" data-t="m_nk">solo en ordenador</small></button>
+  <button class="tile" id="bHow"><i>📖</i><span data-t="m_how">Cómo se juega</span></button>
+  <button class="tile hidden" id="bInstall"><i>⬇️</i><span data-t="m_inst_s">Instalar</span></button>
+ </div>
 </div>
 <div id="camp" class="screen hidden">
  <div class="plaque" style="padding:14px 28px"><h1 style="font-size:clamp(24px,5vw,40px)" data-t="camp_t">CAMPEONATO</h1></div>
@@ -171,6 +177,7 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 </div>
 <div id="how" class="screen hidden">
  <div class="how" id="howTxt" data-t="how_html"></div>
+ <button class="btn red small" id="bTut" data-t="tut_see">Ver tutorial</button>
  <button class="btn small" data-back data-t="back">← Volver</button>
 </div>
 <div id="pausescr" class="screen hidden">
@@ -377,7 +384,7 @@ function buildBG(){
 }
 /* ===== 2b. IDIOMAS (castellano / euskera) ===== */
 const D={es:{
- rpl:'REPETICIÓN',m_cont:'Continuar campeonato',on_retry:'Reintentar',on_share:'Compartir enlace',n_lag:'Conexión inestable…',n_invite:c=>'¡Juega conmigo a pelota vasca! Código: '+c,
+ rpl:'REPETICIÓN',m_inst_s:'Instalar',tut_see:'Ver tutorial',m_cont:'Continuar campeonato',on_retry:'Reintentar',on_share:'Compartir enlace',n_lag:'Conexión inestable…',n_invite:c=>'¡Juega conmigo a pelota vasca! Código: '+c,
  tut0_t:'MUÉVETE',tut0_d:'Con WASD o las flechas. En el móvil, con el joystick de la izquierda. Cuando la pelota viene hacia ti, un círculo en el suelo marca dónde va a botar: colócate cerca.',
  tut1_t:'GOLPEA',tut1_d:'Mantén pulsado ESKU (Espacio / F) y suéltalo para pegar: cuanto más tiempo mantengas, más fuerte. Con el mismo gesto sacas.',
  tut2_t:'EL FRONTIS',tut2_d:'La pelota debe dar en la zona verde. Es falta si toca la banda roja de arriba (también en las paredes laterales), el techo o la chapa de abajo.',tut_skip:'Saltar',
@@ -412,7 +419,7 @@ const D={es:{
  <p><b>Dos jugadores (teclado):</b> J1 rojo = WASD + F · J2 azul = flechas + Enter (mantén y suelta, igual que J1).</p>
  <p><b>Instalar:</b> en el menú del navegador elige «Añadir a la pantalla de inicio» o «Instalar aplicación» y se abrirá a pantalla completa.</p>`
 },eu:{
- rpl:'ERREPIKAPENA',m_cont:'Txapelketa jarraitu',on_retry:'Berriro saiatu',on_share:'Esteka partekatu',n_lag:'Konexioa ezegonkorra…',n_invite:c=>'Jolastu nirekin esku pilotan! Kodea: '+c,
+ rpl:'ERREPIKAPENA',m_inst_s:'Instalatu',tut_see:'Tutoriala ikusi',m_cont:'Txapelketa jarraitu',on_retry:'Berriro saiatu',on_share:'Esteka partekatu',n_lag:'Konexioa ezegonkorra…',n_invite:c=>'Jolastu nirekin esku pilotan! Kodea: '+c,
  tut0_t:'MUGITU',tut0_d:'WASD edo geziekin. Mugikorrean, ezkerreko joystickarekin. Pilota zure aldera datorrenean, lurreko borobil batek non botako duen adierazten dizu: jarri hurbil.',
  tut1_t:'JO',tut1_d:'Mantendu sakatuta ESKU (Zuriunea / F) eta askatu jotzeko: zenbat eta luzeago mantendu, orduan eta indartsuago. Keinu berarekin egiten da sakea.',
  tut2_t:'FRONTISA',tut2_d:'Pilotak eremu berdea jo behar du. Falta da goiko banda gorria (baita alboko hormetakoa ere), sabaia edo beheko txapa jotzen badu.',tut_skip:'Saltatu',
@@ -449,7 +456,7 @@ const D={es:{
 }};
 let LANG=S.lang||((navigator.language||'es').toLowerCase().startsWith('eu')?'eu':'es');
 function t(k,...a){const v=(D[LANG]&&D[LANG][k]!==undefined)?D[LANG][k]:D.es[k];return typeof v==='function'?v(...a):(v===undefined?k:v)}
-function campLabel(){const b=$('bCamp');if(S.camp>0&&S.camp<4){b.dataset.t='m_cont';b.textContent=t('m_cont')+' · '+RIVALS[S.camp].n}else{b.dataset.t='m_camp';b.textContent=t('m_camp')}}
+function campLabel(){const b=$('bCamp');if(S.camp>0&&S.camp<4){b.dataset.t='m_cont';b.innerHTML=t('m_cont')+'<small class="cs">'+'vs '+RIVALS[S.camp].n+'</small>'}else{b.dataset.t='m_camp';b.textContent=t('m_camp')}}
 function applyLang(){
  document.documentElement.lang=LANG;document.title=t('ttl');
  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});
@@ -1038,14 +1045,16 @@ const TUT_SVG=[
  '<svg viewBox="0 0 120 70"><rect x="5" y="40" width="110" height="26" rx="3" fill="#3d5a45"/><circle cx="60" cy="58" r="9" fill="rgba(178,38,30,.25)" stroke="#fff" stroke-width="2.4"/><circle cx="60" cy="58" r="9" fill="none" stroke="#b3261e" stroke-width="1.4"/><circle cx="60" cy="22" r="6" fill="#f3ead1" stroke="#222"/><path d="M60 30V52" stroke="#f3ead1" stroke-dasharray="3 3" opacity=".6"/><path d="M12 24h14M19 17v14" stroke="#fff" stroke-width="2" opacity=".7"/></svg>',
  '<svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="26" fill="none" stroke="#e8dfc6" stroke-width="3" opacity=".5"/><circle cx="60" cy="35" r="17" fill="#b3261e" stroke="#4a0e0a" stroke-width="3"/><text x="60" y="40" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="1">ESKU</text></svg>',
  '<svg viewBox="0 0 120 70"><rect x="10" y="4" width="100" height="62" fill="#1d2024"/><rect x="10" y="4" width="100" height="9" fill="#8e949a"/><rect x="10" y="13" width="100" height="8" fill="#b3261e" opacity=".55"/><rect x="10" y="21" width="100" height="30" fill="#2f7d4c" opacity=".55"/><rect x="10" y="51" width="100" height="6" fill="#b3261e" opacity=".55"/><rect x="10" y="57" width="100" height="9" fill="#8e949a" opacity=".55"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M97 15l5 5M102 15l-5 5M97 52l5 5M102 52l-5 5"/></g><path d="M46 36l6 6 12-14" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
-function showTut(){tutI=0;$('sub').classList.add('hidden');GM.prev=GM.mode;GM.mode='pause';drawTut();showScreen('tut')}
+let tutMenu=false;
+function showTut(fromMenu){tutMenu=!!fromMenu;tutI=0;$('sub').classList.add('hidden');if(!tutMenu){GM.prev=GM.mode;GM.mode='pause'}drawTut();showScreen('tut')}
 function drawTut(){
  $('tutImg').innerHTML=TUT_SVG[tutI];$('tutH').textContent=t('tut'+tutI+'_t');$('tutP').innerHTML=t('tut'+tutI+'_d');
  $('tutNext').textContent=tutI<2?t('next'):t('play');
  document.querySelectorAll('#tutDots i').forEach((d,i)=>d.classList.toggle('on',i===tutI))}
-function endTut(){S.tut=1;save();GM.mode=GM.prev||'serve';showScreen(null)}
+function endTut(){S.tut=1;save();if(tutMenu){tutMenu=false;showScreen('how');return}GM.mode=GM.prev||'serve';showScreen(null)}
 $('tutNext').onclick=()=>{if(tutI<2){tutI++;drawTut()}else endTut()};
 $('tutSkip').onclick=endTut;
+$('bTut').onclick=()=>showTut(true);
 function card(r,i,status,locked,fn){
  const d=document.createElement('div');d.className='card'+(locked?' lock':'');
  d.innerHTML='<b>'+r.n+'</b><span>'+'★'.repeat(i+1)+'☆'.repeat(3-i)+'<br>'+t('lv'+i)+' · '+t('to',r.target)+'</span><i class="st">'+status+'</i>';
