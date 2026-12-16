@@ -311,6 +311,8 @@ const cv=$('c'),cx=cv.getContext('2d');
 const V={w:0,h:0,dpr:1,F:800,hy:0,cx:0};
 let BG=null;
 const P=(x,y,z)=>{const d=CAMZ-z,s=V.F/d;return{x:V.cx+x*s,y:V.hy-(y-CAMY)*s,s}};
+/* Límite lateral de los jugadores: cerca de la cámara la pista es más ancha que la pantalla (móviles estrechos), así que nadie puede salirse del encuadre */
+function xLim(z){const d=CAMZ-z;let h=(V.w/2-30)*d/V.F;if(GM.vs==='net-host'||GM.vs==='net-guest')h=Math.min(h,d/2.7-.5);return Math.max(.8,Math.min(HW-.4,h))}
 function resize(){setTimeout(()=>{try{placeCtl()}catch(e){}},50);
  V.dpr=Math.min(window.devicePixelRatio||1,2);V.w=innerWidth;V.h=innerHeight;
  cv.width=Math.round(V.w*V.dpr);cv.height=Math.round(V.h*V.dpr);
@@ -716,7 +718,7 @@ function cpuThink(dt){
  if(cpu.wait>0)return;
  if(cpu.predT<=0){cpu.pred=predict(b);cpu.predT=.1}
  let tx=p.x,tz=p.z;
- if(cpu.pred){tx=clamp(cpu.pred.x+(cpu.off||0),-HW+.4,HW-.4);tz=clamp(cpu.pred.z+.45,1.5,L-.6)}
+ if(cpu.pred){tz=clamp(cpu.pred.z+.45,1.5,L-.6);tx=clamp(cpu.pred.x+(cpu.off||0),-xLim(tz),xLim(tz))}
  const d=cpuGo(tx,tz);
  const db=Math.hypot(b.x-p.x,b.z-(p.z-.45));
  if(b.phase==='live'&&p.cool<=0&&db<p.reach+.45&&b.y<2.3&&(b.y<1.5||b.vy<0)){I.hit=true;I.pow=cpu.pw}
@@ -726,7 +728,7 @@ function movePlayer(i,dt){
  const p=GM.pl[i],I=IN[i];let mx=I.ix,my=I.iy;const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m}
  const k=1-Math.exp(-13*dt);
  p.vx+=(mx*p.spd-p.vx)*k;p.vz+=(-my*p.spd-p.vz)*k;
- p.x=clamp(p.x+p.vx*dt,-HW+.4,HW-.4);p.z=clamp(p.z+p.vz*dt,1.5,L-.6);
+ p.z=clamp(p.z+p.vz*dt,1.5,L-.6);{const xl=xLim(p.z);p.x=clamp(p.x+p.vx*dt,-xl,xl)}
  p.step+=Math.hypot(p.vx,p.vz)*dt*1.6;
  p.dust-=dt;if(p.dust<=0&&Math.hypot(p.vx,p.vz)>3.2){p.dust=.1;GM.parts.push({x:p.x+rnd(-.2,.2),y:.05,z:p.z+.2,vx:rnd(-.4,.4),vy:rnd(.2,.8),vz:rnd(0,.6),life:.45,c:'#c9cfc9'})}
 }
@@ -962,7 +964,7 @@ function guestStep(dt){
  const b=GM.ball;
  if(GM.mode==='rally'||GM.mode==='point'||GM.mode==='faultwait'){stepBall(b,dt);GM.trail.push({x:b.x,y:b.y,z:b.z});if(GM.trail.length>12)GM.trail.shift()}
  else if(GM.mode==='serve'){const s=GM.pl[GM.server];b.x=s.x+.3;b.z=s.z-.7;b.y=1.15+Math.sin(GM.t*3)*.04}
- for(const p of GM.pl){p.x=clamp(p.x+p.vx*dt,-HW+.4,HW-.4);p.z=clamp(p.z+p.vz*dt,1.5,L-.6);p.swing=Math.max(0,p.swing-dt)}
+ for(const p of GM.pl){p.z=clamp(p.z+p.vz*dt,1.5,L-.6);{const xl=xLim(p.z);p.x=clamp(p.x+p.vx*dt,-xl,xl)}p.swing=Math.max(0,p.swing-dt)}
  fxStep(dt);
 }
 function netMsg(m){
