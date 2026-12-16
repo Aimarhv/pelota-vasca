@@ -11,7 +11,7 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - **Partido rápido** contra cualquier rival y **dos jugadores** en el mismo teclado (solo en ordenador; en el móvil el botón aparece en gris, usa el modo online).
 - **Online con un amigo**, cada uno en su móvil u ordenador, con un código de 4 letras o un enlace.
 - Golpeo con tres fuerzas: **suave (dejada)**, **normal** y **fuerte**.
-- Efectos: cámara lenta al ganar el tanto, destellos, sacudida de cámara, polvo, marcador animado y sonido procedural (sin archivos de audio).
+- Efectos: cámara lenta al ganar el tanto, destellos, sacudida de cámara, polvo, marcador animado y sonido procedural con murmullo del público y un pad suave de fondo (sin archivos de audio).
 - Funciona en ordenador y móvil (joystick y botón táctiles).
 
 | Partido | Móvil |

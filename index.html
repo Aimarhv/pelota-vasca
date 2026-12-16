@@ -159,12 +159,48 @@ function initAudio(){
  try{
   AC=new (window.AudioContext||window.webkitAudioContext)();
   master=AC.createGain();master.gain.value=S.sound?.8:0;master.connect(AC.destination);
+  // ruido blanco corto: lo usan los golpes (pelota, bote...)
   const n=AC.sampleRate*1.5;noiseBuf=AC.createBuffer(1,n,AC.sampleRate);
   const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
-  const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
-  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=650;f.Q.value=.45;
-  crowdG=AC.createGain();crowdG.gain.value=.045;src.connect(f);f.connect(crowdG);crowdG.connect(master);src.start();
+  startAmbience();
  }catch(e){AC=null}
+}
+
+/* Ambiente: murmullo suave del público (ruido marrón largo, sin costuras) + pad lento de acordes. Todo muy bajo para no cansar. */
+function startAmbience(){
+ const sr=AC.sampleRate,len=sr*8,fade=sr*1;
+ const buf=AC.createBuffer(1,len+fade,sr),d=buf.getChannelData(0);let last=0;
+ for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
+ // cruce del final con el principio para que el bucle no se note
+ const loop=AC.createBuffer(1,len,sr),o=loop.getChannelData(0);
+ for(let i=0;i<len;i++){o[i]=d[i]}
+ for(let i=0;i<fade;i++){const k=i/fade;o[i]=d[i]*k+d[len+i]*(1-k)}
+ const src=AC.createBufferSource();src.buffer=loop;src.loop=true;
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.Q.value=.3;
+ const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;
+ crowdG=AC.createGain();crowdG.gain.value=.07;
+ src.connect(lp);lp.connect(hp);hp.connect(crowdG);crowdG.connect(master);src.start();
+ // respiración lenta del murmullo
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.11;lg.gain.value=.02;lfo.connect(lg);lg.connect(crowdG.gain);lfo.start();
+ // reverb suave generada (cola de ruido que decae)
+ const rl=sr*2.6,ir=AC.createBuffer(2,rl,sr);
+ for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let i=0;i<rl;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/rl,3)}
+ const rev=AC.createConvolver();rev.buffer=ir;const revG=AC.createGain();revG.gain.value=.55;rev.connect(revG);revG.connect(master);
+ const padG=AC.createGain();padG.gain.value=.8;padG.connect(master);padG.connect(rev);
+ const CH=[[110,164.81,220,261.63],[87.31,130.81,174.61,220],[130.81,196,261.63,329.63],[98,146.83,196,246.94]];let ci=0;
+ const chord=()=>{
+  if(!AC)return;
+  const t=AC.currentTime,dur=8;
+  CH[ci%4].forEach((f,k)=>{
+   const os=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();
+   os.type=k%2?'triangle':'sine';os.frequency.value=f*(1+(Math.random()-.5)*.004);
+   fl.type='lowpass';fl.frequency.value=900;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.016,t+2.6);g.gain.linearRampToValueAtTime(.012,t+dur-2.5);g.gain.linearRampToValueAtTime(0,t+dur+2.5);
+   os.connect(fl);fl.connect(g);g.connect(padG);os.start(t);os.stop(t+dur+2.6);
+  });
+  ci++;setTimeout(chord,dur*1000);
+ };
+ chord();
 }
 function setSound(on){S.sound=on;save();if(master)master.gain.value=on?.8:0;$('bsnd').textContent=on?'🔊':'🔇'}
 function out(node,pan){
@@ -191,7 +227,7 @@ const Sfx={
  strong(){noiseHit(.22,300,.6,.5,'lowpass');tone(110,45,.25,.6,'sine')},
  swing(){noiseHit(.12,900,1,.08,'bandpass')},
  point(){if(!AC)return;const t=AC.currentTime;crowdG.gain.cancelScheduledValues(t);crowdG.gain.setValueAtTime(crowdG.gain.value,t);
-  crowdG.gain.linearRampToValueAtTime(.2,t+.35);crowdG.gain.exponentialRampToValueAtTime(.045,t+2.6);tone(660,880,.18,.12,'triangle')},
+  crowdG.gain.linearRampToValueAtTime(.25,t+.35);crowdG.gain.exponentialRampToValueAtTime(.07,t+2.6);tone(660,880,.18,.12,'triangle')},
  fault(){tone(220,160,.3,.25,'sawtooth')},
  win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f,.4,.2,'triangle'),i*140))}
 };
