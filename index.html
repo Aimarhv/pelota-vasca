@@ -31,7 +31,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  text-shadow:0 2px 2px rgba(0,0,0,.6);transition:transform .08s,filter .15s}
 .btn:hover{filter:brightness(1.18)}.btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,220,160,.3),0 1px 0 #2d1c0e}
 .btn.red{background:linear-gradient(#c93a30,#8f1d16)}.btn.small{width:auto;padding:9px 18px;font-size:14px}
-.btn[disabled]{opacity:.4;pointer-events:none}
+.btn[disabled]{opacity:.4;pointer-events:none;filter:grayscale(1)}
+.nk{display:none;font-size:11px;letter-spacing:.1em;text-transform:none;font-weight:400;margin-top:3px}body.nokeys .nk{display:block}
 .sub{color:#d8cfb6;font-size:clamp(13px,2.6vw,17px);letter-spacing:.12em;text-align:center;max-width:560px;line-height:1.5;text-shadow:0 1px 3px #000}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .card{width:min(42vw,176px);padding:14px 8px;text-align:center;border-radius:8px;border:2px solid #2d1c0e;cursor:pointer;
@@ -88,7 +89,7 @@ body.touch #stick,body.touch #hitbtn{display:flex}body.touch #sub{display:none}
  <div style="height:6px"></div>
  <button class="btn red" id="bCamp">Campeonato</button>
  <button class="btn" id="bQuick">Partido rápido</button>
- <button class="btn" id="b2p">Dos jugadores</button>
+ <button class="btn" id="b2p">Dos jugadores<small class="nk">solo en ordenador</small></button>
  <button class="btn" id="bOnline">Online con un amigo</button>
  <button class="btn small" id="bHow">Cómo se juega</button>
 </div>
@@ -140,12 +141,12 @@ body.touch #stick,body.touch #hitbtn{display:flex}body.touch #sub{display:none}
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.random()*(b-a);
 /* ===== 1. CANCHA (medidas en metros) ===== */
-const HW=5, L=18, H=8, TIN=1.0, SHORT=3, SERVEMIN=6.5, R=0.12, G=13, CAMZ=L+9, CAMY=5.2;
+const HW=5, L=18, H=8, TIN=1.0, UP=6.3, SHORT=3, SERVEMIN=6.5, R=0.12, G=13, CAMZ=L+9, CAMY=5.2;
 const RIVALS=[
- {n:'Mikel',t:'Novato',spd:3.7,react:.34,err:1.5,skill:.15,reach:1.35,target:6},
- {n:'Amaia',t:'Aficionada',spd:4.6,react:.24,err:.95,skill:.5,reach:1.45,target:8},
- {n:'Iñaki',t:'Profesional',spd:5.6,react:.15,err:.55,skill:.8,reach:1.55,target:8},
- {n:'Txapeldun',t:'Campeón',spd:6.5,react:.08,err:.3,skill:1,reach:1.65,target:10}];
+ {n:'Mikel',t:'Novato',spd:3.2,react:.5,err:1.8,skill:.1,reach:1.3,miss:.3,target:6},
+ {n:'Amaia',t:'Aficionada',spd:4.3,react:.3,err:1.1,skill:.45,reach:1.45,miss:.14,target:8},
+ {n:'Iñaki',t:'Profesional',spd:5.5,react:.16,err:.55,skill:.8,reach:1.55,miss:.05,target:8},
+ {n:'Txapeldun',t:'Campeón',spd:6.6,react:.07,err:.25,skill:1,reach:1.7,miss:0,target:10}];
 /* ===== 2. GUARDADO ===== */
 const SK='pelotaVasca_v1';
 let S={camp:0,sound:true,wins:0};
@@ -289,7 +290,7 @@ function stepBall(b,dt){
  b.vy-=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
  if(b.z<R&&b.vz<0){ // frontis
   b.z=R;
-  if(b.y<TIN)EV.push('chapa');else if(b.y>H)EV.push('out');else EV.push('wall');
+  if(b.y-R<TIN)EV.push('chapa');else if(b.y+R>UP)EV.push('out');else EV.push('wall'); // tocar cualquiera de las dos bandas rojas = falta
   b.vz=-b.vz*.88;b.vx*=.98;b.vy*=.97;if(b.drop){b.vz*=.45;b.vx*=.5}
  }
  if(b.x>HW-R&&b.vx>0){b.x=HW-R;b.vx*=-.82;EV.push('side')}
@@ -330,8 +331,8 @@ function strike(i,aimX,aimY,qIn,isServe,errX,pw){
  const tx=clamp(aimX*3.7+rnd(-err,err),-HW+.5,HW-.5);
  let ty,sp;
  if(tier===0){ty=TIN+1.35;sp=13}
- else if(tier===1){ty=aimY>.5?6.2:aimY<-.5?TIN+1.2:4.2;sp=(11+10*q)*(aimY<-.5?1.08:aimY>.5?.8:1)}
- else{ty=aimY>.5?6.0:aimY<-.5?TIN+1.0:3.6;sp=(17+9*q)*(aimY<-.5?1.04:aimY>.5?.86:1)}
+ else if(tier===1){ty=aimY>.5?5.7:aimY<-.5?TIN+1.2:4.2;sp=(11+10*q)*(aimY<-.5?1.08:aimY>.5?.8:1)}
+ else{ty=aimY>.5?5.6:aimY<-.5?TIN+1.0:3.6;sp=(17+9*q)*(aimY<-.5?1.04:aimY>.5?.86:1)}
  ty+=rnd(-err,err)*.4;
  const dx=tx-b.x,dist=Math.hypot(dx,b.z,ty-b.y),t=Math.max(.34,dist/sp);
  b.vx=dx/t;b.vz=-b.z/t;b.vy=(ty-b.y+.5*G*t*t)/t;
@@ -367,8 +368,8 @@ function handleEvents(){
  for(const e of EV){
   const pan=b.x/HW,v=clamp(Math.hypot(b.vx,b.vy,b.vz)/18,.3,1);
   if(e==='wall'){Sfx.wall(v,pan);GM.wflash.push({x:b.x,y:b.y,t:0,a:v});if(v>.7)for(let k=0;k<5;k++)GM.parts.push({x:b.x,y:b.y,z:.2,vx:rnd(-2,2),vy:rnd(-1,2),vz:rnd(.5,3),life:.4,c:'#d9d6cc'});if(b.phase==='toFront'){b.phase='live';b.bounces=0}GM.rings.push({x:b.x,y:b.y,z:0,t:0,col:'#fff',wall:1})}
-  else if(e==='chapa'){Sfx.chapa();if(b.phase==='toFront')award(1-b.last,'La pelota da en la chapa');return}
-  else if(e==='out'){Sfx.wall(.6,pan);if(b.phase==='toFront')award(1-b.last,'Fuera, por encima del frontis');return}
+  else if(e==='chapa'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase==='toFront')award(1-b.last,'Toca la banda roja de abajo (chapa)');return}
+  else if(e==='out'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase==='toFront')award(1-b.last,'Toca la banda roja de arriba: fuera');return}
   else if(e==='side')Sfx.side(v,pan);
   else if(e==='floor'||e==='dead'){
    Sfx.floor(v,pan);for(let k=0;k<4;k++)GM.parts.push({x:b.x,y:.1,z:b.z,vx:rnd(-1,1),vy:rnd(.5,1.8),vz:rnd(-1,1),life:.4,c:'#d8d0b8'});
@@ -391,6 +392,7 @@ function handleEvents(){
 /* ===== 9. FLUJO DEL PARTIDO ===== */
 function startServe(){
  const s=GM.server;GM.mode='serve';GM.timer=1.1;GM.rallyHits=0;
+ cpu.seen=-9;cpu.off=0; // el rival decide de nuevo en cada punto (antes arrastraba la reacción del punto anterior)
  const a=GM.pl[s],r=GM.pl[1-s];
  a.x=s===0?-1.2:1.2;a.z=L-3;r.x=-a.x;r.z=10;a.vx=a.vz=r.vx=r.vz=0;a.swing=r.swing=0;
  const b=GM.ball;b.phase='serve';b.last=-1;b.bounces=0;b.serve=false;b.vx=b.vy=b.vz=0;
@@ -470,6 +472,7 @@ function cpuThink(dt){
  if(!incoming){cpuGo(clamp(-o.x*.25,-1.5,1.5),10.5,.8);return}
  if(cpu.seen!==GM.rallyHits){ // nuevo golpe del rival: decide reacción y tiro
   cpu.seen=GM.rallyHits;cpu.wait=r.react+rnd(0,.08);cpu.pred=null;cpu.predT=0;
+  cpu.off=Math.random()<r.miss?(Math.random()<.5?-1:1)*rnd(1.6,2.4):0; // a veces se coloca mal (más en niveles bajos)
   const side=o.x>0?-1:1;
   cpu.aimX=clamp(side*r.skill*rnd(.45,1)+rnd(-.5,.5)*(1-r.skill),-1,1);
   const q=Math.random();
@@ -481,7 +484,7 @@ function cpuThink(dt){
  if(cpu.wait>0)return;
  if(cpu.predT<=0){cpu.pred=predict(b);cpu.predT=.1}
  let tx=p.x,tz=p.z;
- if(cpu.pred){tx=clamp(cpu.pred.x,-HW+.4,HW-.4);tz=clamp(cpu.pred.z+.45,1.5,L-.6)}
+ if(cpu.pred){tx=clamp(cpu.pred.x+(cpu.off||0),-HW+.4,HW-.4);tz=clamp(cpu.pred.z+.45,1.5,L-.6)}
  const d=cpuGo(tx,tz);
  const db=Math.hypot(b.x-p.x,b.z-(p.z-.45));
  if(b.phase==='live'&&p.cool<=0&&db<p.reach+.45&&b.y<2.3&&(b.y<1.5||b.vy<0)){I.hit=true;I.pow=cpu.pw}
@@ -762,7 +765,7 @@ const SCREENS=['menu','camp','quick','how','online','pausescr','endscr'];
 function showScreen(id){for(const s of SCREENS)$(s).classList.toggle('hidden',s!==id)}
 function card(r,i,status,locked,fn){
  const d=document.createElement('div');d.className='card'+(locked?' lock':'');
- d.innerHTML='<b>'+r.n+'</b><span>'+r.t+' · a '+r.target+'</span><i class="st">'+status+'</i>';
+ d.innerHTML='<b>'+r.n+'</b><span>'+'★'.repeat(i+1)+'☆'.repeat(3-i)+'<br>'+r.t+' · a '+r.target+'</span><i class="st">'+status+'</i>';
  d.onclick=()=>{initAudio();fn()};return d;
 }
 function buildCamp(){
@@ -784,7 +787,7 @@ function pause(on){
 }
 $('bCamp').onclick=()=>{initAudio();buildCamp();showScreen('camp')};
 $('bQuick').onclick=()=>{initAudio();buildQuick();showScreen('quick')};
-$('b2p').onclick=()=>{initAudio();GM.last={vs:'2p'};startMatch(GM.last)};
+$('b2p').onclick=()=>{if(document.body.classList.contains('nokeys'))return;initAudio();GM.last={vs:'2p'};startMatch(GM.last)};
 $('bHow').onclick=()=>showScreen('how');
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showScreen('menu'));
 $('bpause').onclick=()=>pause(GM.mode!=='pause');
@@ -811,6 +814,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)
 addEventListener('resize',resize);
 addEventListener('contextmenu',e=>e.preventDefault());
 if('ontouchstart' in window||matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
+const PHONE=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches; // móvil/tablet sin ratón ni teclado
+if(PHONE||/[?&]phone=1/.test(location.search)){document.body.classList.add('nokeys');$('b2p').disabled=true}
 (function(){ // joystick táctil
  const st=$('stick'),kn=$('knob');let id=null;
  const set=e=>{const r=st.getBoundingClientRect(),cx0=r.left+r.width/2,cy0=r.top+r.height/2;
