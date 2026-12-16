@@ -44,7 +44,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .how{background:linear-gradient(#f1e8d0,#d4c7a6);color:var(--ink);border-radius:8px;padding:18px 22px;max-width:620px;font-size:clamp(13px,2.7vw,16px);line-height:1.55;letter-spacing:.04em;
  box-shadow:0 0 0 6px var(--wood),0 14px 30px rgba(0,0,0,.6);font-family:Georgia,serif;text-shadow:none}
 .how h3{margin:0 0 6px;font-family:'Playfair Display',serif;color:#8a1c14}.how p{margin:6px 0}
-#hud{position:fixed;left:0;right:0;top:max(8px,env(safe-area-inset-top));z-index:5;display:flex;justify-content:center;pointer-events:none}
+#hud{position:fixed;left:0;right:0;top:calc(max(8px,env(safe-area-inset-top)) + 50px);z-index:5;display:flex;justify-content:center;pointer-events:none}
 #board{display:flex;align-items:stretch;gap:0;border-radius:8px;overflow:hidden;border:3px solid #2d1c0e;
  background:linear-gradient(#245f43,#16422d);box-shadow:0 0 0 4px var(--wood),0 8px 20px rgba(0,0,0,.6);font-weight:700}
 .sb{display:flex;align-items:center;gap:10px;padding:6px 14px;min-width:min(34vw,170px)}
@@ -53,7 +53,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .sb .col{width:7px;align-self:stretch;border-radius:3px}.sb .sv{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfc3a3);opacity:0;box-shadow:0 0 6px #fff}.sb .sv.on{opacity:1}
 #mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;background:rgba(0,0,0,.28);font-size:11px;letter-spacing:.14em;color:#cfc6a8}
 #mid b{font-size:18px;color:#fff;font-family:'Playfair Display',serif}
-#ctl{position:fixed;right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 66px);z-index:6;display:flex;gap:8px}
+#ctl{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:6;display:flex;gap:8px}
 #ctl button{font-family:inherit;width:40px;height:40px;border-radius:8px;border:2px solid #2d1c0e;color:var(--cream);font-size:16px;cursor:pointer;background:linear-gradient(var(--wood2),var(--wood));box-shadow:0 3px 0 #2d1c0e}
 #banner{position:fixed;left:0;right:0;top:34%;text-align:center;z-index:7;pointer-events:none;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,9vw,84px);
  color:#fff;letter-spacing:.06em;text-shadow:0 4px 0 #8a1c14,0 0 24px rgba(0,0,0,.8);opacity:0;transform:scale(.7)}
@@ -90,6 +90,12 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
  @keyframes bfill{to{width:100%}}
  @keyframes bin{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
 .screen#menu{padding-top:64px}
+@media (max-height:520px){
+ #board{transform:scale(.62);transform-origin:top center}
+ #hud{top:max(6px,env(safe-area-inset-top))}
+ #ctl{top:max(8px,env(safe-area-inset-top))}
+ #hitbtn{width:92px;height:92px;bottom:calc(14px + env(safe-area-inset-bottom))}
+}
 #menu .btn,#menu .btn.small{width:min(86vw,360px);min-height:62px;padding:12px 20px;font-size:clamp(15px,3.4vw,22px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 @media (max-height:520px){#menu .btn,#menu .btn.small{width:min(60vw,320px);min-height:38px;padding:6px 16px;font-size:16px}}
 .tools{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px;z-index:11}
