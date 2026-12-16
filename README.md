@@ -19,6 +19,8 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - **Estadísticas** al terminar (golpes, fuertes, dejadas, intercambio más largo y récord).
 - **Música y efectos** se activan por separado; en el móvil vibra al golpear y mantiene la pantalla encendida.
 - Funciona en ordenador y móvil (joystick y botón táctiles).
+- **Tutorial** de 3 pasos la primera vez, **repetición en cámara lenta** de los rallies largos y marca de bote más visible.
+- **Online más robusto**: aviso de conexión inestable, botón Reintentar y compartir enlace.
 - **Instalable como app** (PWA, pantalla completa): botón "Instalar como app" en el menú cuando el navegador lo permite, y botón de pantalla completa.
 
 | Partido | Móvil |

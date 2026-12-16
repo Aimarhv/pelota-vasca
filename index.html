@@ -43,6 +43,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .card.lock{filter:grayscale(1) brightness(.55);pointer-events:none}.card.sel{outline:4px solid var(--red)}
 .how{background:linear-gradient(#f1e8d0,#d4c7a6);color:var(--ink);border-radius:8px;padding:18px 22px;max-width:620px;font-size:clamp(13px,2.7vw,16px);line-height:1.55;letter-spacing:.04em;
  box-shadow:0 0 0 6px var(--wood),0 14px 30px rgba(0,0,0,.6);font-family:Georgia,serif;text-shadow:none}
+.tutc{text-align:center;width:min(86vw,440px)}.tutc svg{width:min(60vw,220px);height:auto;background:#262a2e;border-radius:8px;padding:6px}.tutc h3{margin:10px 0 4px}#tutDots{display:flex;gap:7px;justify-content:center;margin-top:10px}#tutDots i{width:8px;height:8px;border-radius:50%;background:#b9ab87;opacity:.5}#tutDots i.on{background:#8a1c14;opacity:1}
 .how h3{margin:0 0 6px;font-family:'Playfair Display',serif;color:#8a1c14}.how p{margin:6px 0}
 #hud{position:fixed;left:0;right:0;top:max(8px,env(safe-area-inset-top));z-index:5;display:flex;justify-content:center;pointer-events:none}
 #board{display:flex;align-items:stretch;gap:0;border-radius:8px;overflow:hidden;border:3px solid #2d1c0e;
@@ -55,6 +56,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #mid b{font-size:18px;color:#fff;font-family:'Playfair Display',serif}
 #ctl{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:6;display:flex;gap:8px}
 #ctl button{font-family:inherit;width:40px;height:40px;border-radius:8px;border:2px solid #2d1c0e;color:var(--cream);font-size:16px;cursor:pointer;background:linear-gradient(var(--wood2),var(--wood));box-shadow:0 3px 0 #2d1c0e}
+#netw{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));z-index:8;background:rgba(150,30,22,.92);color:#fff;font-family:'Oswald',sans-serif;letter-spacing:.14em;font-size:13px;padding:6px 14px;border-radius:14px;pointer-events:none;animation:rb 1.2s infinite}#netw.hidden{display:none}
+#rpl{position:fixed;left:0;right:0;bottom:22%;display:flex;align-items:center;justify-content:center;gap:10px;z-index:7;pointer-events:none;font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.28em;font-size:clamp(15px,3.6vw,26px);color:#fff;text-shadow:0 2px 8px #000}#rpl.hidden{display:none}#rpl i{width:12px;height:12px;border-radius:50%;background:#e23a2e;animation:rb 1s infinite}#rpl small{font-weight:400;font-size:.55em;letter-spacing:.18em;opacity:.8;margin-left:8px}@keyframes rb{50%{opacity:.2}}
 #banner{position:fixed;left:0;right:0;top:34%;text-align:center;z-index:7;pointer-events:none;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,9vw,84px);
  color:#fff;letter-spacing:.06em;text-shadow:0 4px 0 #8a1c14,0 0 24px rgba(0,0,0,.8);opacity:0;transform:scale(.7)}
 #banner.show{animation:pop 1.3s ease-out}
@@ -111,7 +114,7 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 </style>
 </head>
 <body>
-<div id="boot"><div class="bplq"><h1>PELOTA VASCA</h1><i class="bst"></i><small>ESKU PILOTA · TRINQUETE</small></div>
+<div id="boot"><div class="bplq"><h1 data-t="ttl">PELOTA VASCA</h1><i class="bst"></i><small data-t="ttl_s">ESKU PILOTA · TRINQUETE</small></div>
  <div class="bcourt"><span class="bwall"></span><span class="bball"></span><span class="bsh"></span></div>
  <div class="bbar"><b></b></div></div>
 <canvas id="c"></canvas>
@@ -122,13 +125,15 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 </div></div>
 <div id="ctl" class="hidden"><button id="bexit" class="hidden" aria-label="Salir">✕</button><button class="tmus" aria-label="Música">🎵</button><button class="tsnd" aria-label="Efectos">🔊</button><button id="bpause" aria-label="Pausa">❚❚</button></div>
 <div id="banner"></div>
+<div id="netw" class="hidden" data-t="n_lag">Conexión inestable…</div>
+<div id="rpl" class="hidden"><i></i><span data-t="rpl">REPETICIÓN</span><small data-t="rpl_s">toca para saltar</small></div>
 <div id="sub" class="hidden"></div>
 <div id="stick"><div id="knob"></div></div>
 <div id="hitbtn">ESKU<small>GOLPEAR</small></div>
 
 <div id="menu" class="screen">
  <div class="tools"><button class="tmus" aria-label="Música">🎵</button><button class="tsnd" aria-label="Efectos">🔊</button><button id="bFs" class="hidden" aria-label="Pantalla completa">⛶</button><button id="bLang" aria-label="Idioma">EUS</button></div>
- <div class="plaque"><h1>PELOTA VASCA</h1><div class="stripe"></div><small>ESKU PILOTA · TRINQUETE</small></div>
+ <div class="plaque"><h1 data-t="ttl">PELOTA VASCA</h1><div class="stripe"></div><small data-t="ttl_s">ESKU PILOTA · TRINQUETE</small></div>
  <div style="height:6px"></div>
  <button class="btn red" id="bCamp" data-t="m_camp">Campeonato</button>
  <button class="btn" id="bQuick" data-t="m_quick">Partido rápido</button>
@@ -156,8 +161,13 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
  <button class="btn red" id="bHost" data-t="on_host">Crear partida</button>
  <div class="sub hidden" id="onCodeShow" style="font-size:clamp(30px,8vw,56px);letter-spacing:.4em;color:#fff;font-family:'Playfair Display',serif;font-weight:900"></div>
  <button class="btn small hidden" id="bCopy" data-t="on_copy">Copiar enlace</button>
+ <button class="btn red small hidden" id="bRetry" data-t="on_retry">Reintentar</button>
  <div class="row" style="align-items:center"><input id="onCode" class="code" maxlength="4" data-tp="on_ph" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn small" id="bJoin" data-t="on_join">Unirse</button></div>
  <button class="btn small" id="bOnBack" data-t="back">← Volver</button>
+</div>
+<div id="tut" class="screen hidden">
+ <div class="how tutc"><div id="tutImg"></div><h3 id="tutH"></h3><p id="tutP"></p><div id="tutDots"><i></i><i></i><i></i></div></div>
+ <button class="btn red small" id="tutNext"></button><button class="btn small" id="tutSkip" data-t="tut_skip">Saltar</button>
 </div>
 <div id="how" class="screen hidden">
  <div class="how" id="howTxt" data-t="how_html"></div>
@@ -341,7 +351,7 @@ function buildBG(){
  c.stroke();
  const yb=y=>P(0,y,0).y;
  c.fillStyle='#8e949a';c.fillRect(fa.x,yb(H),fw,yb(7.25)-yb(H));
- c.save();c.fillStyle='rgba(30,33,37,.5)';c.font='700 '+Math.max(9,s0*.3)+'px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';try{c.letterSpacing=Math.max(2,s0*.12)+'px'}catch(e){}{const tx='PELOTA VASCA  ·  ESKU PILOTA',bh=yb(7.25)-yb(H);let fs=Math.max(7,Math.min(s0*.3,bh*.7)),ls=Math.max(1,fs*.35);
+ c.save();c.fillStyle='rgba(30,33,37,.5)';c.font='700 '+Math.max(9,s0*.3)+'px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';try{c.letterSpacing=Math.max(2,s0*.12)+'px'}catch(e){}{const tx=t('ttl_f'),bh=yb(7.25)-yb(H);let fs=Math.max(7,Math.min(s0*.3,bh*.7)),ls=Math.max(1,fs*.35);
   const fit=()=>{c.font='700 '+fs+'px Oswald,sans-serif';try{c.letterSpacing=ls+'px'}catch(e){}return c.measureText(tx).width};
   for(let k=0;k<12&&fit()>fw*.86;k++){fs*=.92;ls*=.9}
   c.fillText(tx,V.cx+ls/2,(yb(H)+yb(7.25))/2)}c.restore();
@@ -367,6 +377,12 @@ function buildBG(){
 }
 /* ===== 2b. IDIOMAS (castellano / euskera) ===== */
 const D={es:{
+ rpl:'REPETICIÓN',m_cont:'Continuar campeonato',on_retry:'Reintentar',on_share:'Compartir enlace',n_lag:'Conexión inestable…',n_invite:c=>'¡Juega conmigo a pelota vasca! Código: '+c,
+ tut0_t:'MUÉVETE',tut0_d:'Con WASD o las flechas. En el móvil, con el joystick de la izquierda. Cuando la pelota viene hacia ti, un círculo en el suelo marca dónde va a botar: colócate cerca.',
+ tut1_t:'GOLPEA',tut1_d:'Mantén pulsado ESKU (Espacio / F) y suéltalo para pegar: cuanto más tiempo mantengas, más fuerte. Con el mismo gesto sacas.',
+ tut2_t:'EL FRONTIS',tut2_d:'La pelota debe dar en la zona verde. Es falta si toca la banda roja de arriba (también en las paredes laterales), el techo o la chapa de abajo.',tut_skip:'Saltar',
+ rpl_s:'toca para saltar',
+ ttl:'PELOTA VASCA',ttl_s:'ESKU PILOTA · TRINQUETE',ttl_f:'PELOTA VASCA  ·  ESKU PILOTA',
  m_camp:'Campeonato',m_quick:'Partido rápido',m_2p:'Dos jugadores',m_nk:'solo en ordenador',m_online:'Online con un amigo',m_how:'Cómo se juega',m_install:'Instalar como app',
  back:'← Volver',camp_t:'CAMPEONATO',camp_s:'Gana a los cuatro pelotaris para ser txapeldun.',quick_t:'PARTIDO RÁPIDO',quick_s:'Elige dificultad y rival.',
  diff0:'Fácil',diff1:'Normal',diff2:'Difícil',on_t:'ONLINE',
@@ -396,6 +412,12 @@ const D={es:{
  <p><b>Dos jugadores (teclado):</b> J1 rojo = WASD + F · J2 azul = flechas + Enter (mantén y suelta, igual que J1).</p>
  <p><b>Instalar:</b> en el menú del navegador elige «Añadir a la pantalla de inicio» o «Instalar aplicación» y se abrirá a pantalla completa.</p>`
 },eu:{
+ rpl:'ERREPIKAPENA',m_cont:'Txapelketa jarraitu',on_retry:'Berriro saiatu',on_share:'Esteka partekatu',n_lag:'Konexioa ezegonkorra…',n_invite:c=>'Jolastu nirekin esku pilotan! Kodea: '+c,
+ tut0_t:'MUGITU',tut0_d:'WASD edo geziekin. Mugikorrean, ezkerreko joystickarekin. Pilota zure aldera datorrenean, lurreko borobil batek non botako duen adierazten dizu: jarri hurbil.',
+ tut1_t:'JO',tut1_d:'Mantendu sakatuta ESKU (Zuriunea / F) eta askatu jotzeko: zenbat eta luzeago mantendu, orduan eta indartsuago. Keinu berarekin egiten da sakea.',
+ tut2_t:'FRONTISA',tut2_d:'Pilotak eremu berdea jo behar du. Falta da goiko banda gorria (baita alboko hormetakoa ere), sabaia edo beheko txapa jotzen badu.',tut_skip:'Saltatu',
+ rpl_s:'ukitu saltatzeko',
+ ttl:'ESKU PILOTA',ttl_s:'TRINKETEA',ttl_f:'ESKU PILOTA  ·  TRINKETEA',
  m_camp:'Txapelketa',m_quick:'Partida azkarra',m_2p:'Bi jokalari',m_nk:'ordenagailuan bakarrik',m_online:'Online lagun batekin',m_how:'Nola jolastu',m_install:'Aplikazio gisa instalatu',
  back:'← Atzera',camp_t:'TXAPELKETA',camp_s:'Irabazi lau pilotariei txapeldun izateko.',quick_t:'PARTIDA AZKARRA',quick_s:'Aukeratu zailtasuna eta arerioa.',
  diff0:'Erraza',diff1:'Normala',diff2:'Zaila',on_t:'ONLINE',
@@ -427,14 +449,15 @@ const D={es:{
 }};
 let LANG=S.lang||((navigator.language||'es').toLowerCase().startsWith('eu')?'eu':'es');
 function t(k,...a){const v=(D[LANG]&&D[LANG][k]!==undefined)?D[LANG][k]:D.es[k];return typeof v==='function'?v(...a):(v===undefined?k:v)}
+function campLabel(){const b=$('bCamp');if(S.camp>0&&S.camp<4){b.dataset.t='m_cont';b.textContent=t('m_cont')+' · '+RIVALS[S.camp].n}else{b.dataset.t='m_camp';b.textContent=t('m_camp')}}
 function applyLang(){
- document.documentElement.lang=LANG;
+ document.documentElement.lang=LANG;document.title=t('ttl');
  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});
  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
- $('bLang').textContent=LANG==='es'?'EUS':'ES';
+ campLabel();$('bLang').textContent=LANG==='es'?'EUS':'ES';
 }
 function setLang(l){
- LANG=l;S.lang=l;save();applyLang();
+ LANG=l;S.lang=l;save();applyLang();try{buildBG()}catch(e){}
  if(!$('camp').classList.contains('hidden'))buildCamp();
  if(!$('quick').classList.contains('hidden'))buildQuick();
 }
@@ -570,7 +593,7 @@ function startServe(){
  const a=GM.pl[s],r=GM.pl[1-s];
  a.x=s===0?-1.2:1.2;a.z=L-3;r.x=-a.x;r.z=10;a.vx=a.vz=r.vx=r.vz=0;a.swing=r.swing=0;
  const b=GM.ball;b.phase='serve';b.last=-1;b.bounces=0;b.serve=false;b.vx=b.vy=b.vz=0;
- GM.trail.length=0;$('sub').classList.add('hidden');updateHUD();
+ GM.trail.length=0;GM.rec=[];$('sub').classList.add('hidden');updateHUD();
  const cpuSrv=(GM.vs==='cpu'||GM.vs==='net-host')&&s===1;
  if(!cpuSrv&&!document.body.classList.contains('touch')){$('sub').textContent=GM.vs==='2p'?t('h_2p',s):t('h_serve');$('sub').classList.remove('hidden')}
 }
@@ -594,6 +617,7 @@ function startMatch(opts){
  if(opts.vs==='net-host')NET.send({k:'start',t:GM.target});
  $('bpause').classList.toggle('hidden',opts.vs==='net-host');$('bexit').classList.toggle('hidden',opts.vs!=='net-host');
  startServe();say('play',true);
+ if(!S.tut&&opts.vs==='cpu')showTut();
 }
 /* Estadísticas del partido (st = {hits,strong,drop,best}); me = índice del jugador local */
 function statsHTML(st,me,two){
@@ -691,9 +715,23 @@ function movePlayer(i,dt){
  p.step+=Math.hypot(p.vx,p.vz)*dt*1.6;
  p.dust-=dt;if(p.dust<=0&&Math.hypot(p.vx,p.vz)>3.2){p.dust=.1;GM.parts.push({x:p.x+rnd(-.2,.2),y:.05,z:p.z+.2,vx:rnd(-.4,.4),vy:rnd(.2,.8),vz:rnd(0,.6),life:.45,c:'#c9cfc9'})}
 }
+/* Repetición en cámara lenta del último tramo del punto (solo partidas locales, rallies largos) */
+function recFrame(){const b=GM.ball,r=GM.rec||(GM.rec=[]);
+ r.push({b:[b.x,b.y,b.z],p:GM.pl.map(p=>[p.x,p.z,p.vx,p.vz,p.step,p.swing])});if(r.length>100)r.shift()}
+function startReplay(){
+ GM.mode='replay';GM.rp={i:0};$('rpl').classList.remove('hidden');$('sub').classList.add('hidden');GM.trail.length=0}
+function endReplay(){if(GM.mode!=='replay')return;$('rpl').classList.add('hidden');GM.rp=null;afterPoint()}
+function afterPoint(){if(GM.score[0]>=GM.target||GM.score[1]>=GM.target)endMatch();else startServe()}
+function replayStep(dt){
+ GM.t+=dt;GM.rp.i+=dt*30;const r=GM.rec,k=Math.floor(GM.rp.i);
+ if(k>=r.length-1){endReplay();return}
+ const f=r[k],b=GM.ball;b.x=f.b[0];b.y=f.b[1];b.z=f.b[2];b.phase='dead';
+ f.p.forEach((q,i)=>{const p=GM.pl[i];p.x=q[0];p.z=q[1];p.vx=q[2];p.vz=q[3];p.step=q[4];p.swing=q[5]});
+ GM.trail.push({x:b.x,y:b.y,z:b.z});if(GM.trail.length>12)GM.trail.shift();fxStep(dt)}
 function update(dt){
  const m=GM.mode;
  if(m==='menu'||m==='pause'||m==='end'||!GM.pl.length)return;
+ if(m==='replay'){replayStep(dt);return}
  GM.t+=dt;readKeys();
  if(GM.vs==='cpu')cpuThink(dt);
  for(const I of IN)if(I.down)I.ch=Math.min(.6,(performance.now()-I.t0)/1000);
@@ -721,10 +759,11 @@ function update(dt){
   GM.timer-=dt;
   if(GM.timer<=0){
    if(GM.mode==='faultwait')startServe();
-   else if(GM.score[0]>=GM.target||GM.score[1]>=GM.target)endMatch();
-   else startServe();
+   else if(GM.rec&&GM.rec.length>24&&GM.rallyHits>=4&&(GM.vs==='cpu'||GM.vs==='2p'))startReplay();
+   else afterPoint();
   }
  }
+ if(m==='rally')recFrame();
  fxStep(dt);
 }
 function fxStep(dt){
@@ -836,12 +875,17 @@ function render(){
  // marcador de caída: ayuda a anticipar dónde golpear
  if(live&&GM.mode==='rally'&&b.phase==='live'&&b.last>=0&&(GM.vs==='2p'||(GM.vs==='net-guest'?b.last===0:b.last===1))){
   if(--markT<=0){mark=predict(b);markT=4}
-  if(mark){const m=P(mark.x,0,mark.z),col=GM.pl[1-b.last].col;
-   cx.strokeStyle=col;cx.globalAlpha=.55+.25*Math.sin(GM.t*10);cx.lineWidth=2;cx.beginPath();cx.ellipse(m.x,m.y,.7*m.s,.7*m.s*.28,0,0,6.283);cx.stroke();cx.globalAlpha=1}
+  if(mark){const m=P(mark.x,0,mark.z),col=GM.pl[1-b.last].col,pu=.5+.5*Math.sin(GM.t*10);
+   // disco relleno + doble aro (uno fijo y otro que late) para verlo bien en pantallas pequeñas
+   cx.globalAlpha=.16+.1*pu;cx.fillStyle=col;cx.beginPath();cx.ellipse(m.x,m.y,.8*m.s,.8*m.s*.3,0,0,6.283);cx.fill();
+   cx.globalAlpha=.9;cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=3.4;cx.beginPath();cx.ellipse(m.x,m.y,.8*m.s,.8*m.s*.3,0,0,6.283);cx.stroke();
+   cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.ellipse(m.x,m.y,.8*m.s,.8*m.s*.3,0,0,6.283);cx.stroke();
+   cx.globalAlpha=.35+.4*pu;cx.beginPath();cx.ellipse(m.x,m.y,(.8+.5*pu)*m.s,(.8+.5*pu)*m.s*.3,0,0,6.283);cx.stroke();cx.globalAlpha=1}
  }else mark=null;
  // sombras
  for(const p of GM.pl)drawShadow(p.x,p.z,.42,.38);
- drawShadow(b.x,b.z,Math.max(.12,.2+b.y*.015),clamp(.5-b.y*.04,.15,.5));
+ if(live&&b.y>.6&&b.phase!=='dead'){const a=P(b.x,b.y,b.z),g=P(b.x,0,b.z);cx.strokeStyle='rgba(255,244,215,.22)';cx.lineWidth=1.4;cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(g.x,g.y);cx.stroke();cx.setLineDash([])}
+ drawShadow(b.x,b.z,Math.max(.14,.24+b.y*.012),clamp(.62-b.y*.035,.22,.62));
  // pelota y jugadores ordenados por profundidad
  const items=GM.pl.map((p,i)=>({z:p.z,f:()=>drawPlayer(p,i)}));
  items.push({z:b.z,f:()=>drawBall(b)});
@@ -852,6 +896,7 @@ function render(){
  for(const q of GM.parts){const p=P(q.x,q.y,q.z);cx.globalAlpha=clamp(q.life*3,0,1);cx.fillStyle=q.c;cx.fillRect(p.x,p.y,2.2,2.2)}
  cx.globalAlpha=1;
  for(const m of GM.motes){const p=P(m.x,m.y,m.z);cx.fillStyle='rgba(255,244,214,'+(.12+.1*Math.sin(GM.t*2+m.x*9))+')';cx.fillRect(p.x,p.y,1.6,1.6)}
+ if(GM.mode==='replay'){cx.setTransform(V.dpr,0,0,V.dpr,0,0);cx.fillStyle='rgba(30,50,90,.13)';cx.fillRect(0,0,V.w,V.h);cx.fillStyle='rgba(0,0,0,.85)';const bh=V.h*.07;cx.fillRect(0,0,V.w,bh);cx.fillRect(0,V.h-bh,V.w,bh)}
  if(GM.flash>0){cx.setTransform(V.dpr,0,0,V.dpr,0,0);cx.fillStyle='rgba('+GM.flashCol+','+GM.flash+')';cx.fillRect(0,0,V.w,V.h)}
 }
 /* ===== 17. ONLINE (anfitrión = rojo con la simulación · invitado = azul, solo envía controles) ===== */
@@ -867,7 +912,8 @@ function snapshot(){
   b:[b.x,b.y,b.z,b.vx,b.vy,b.vz].map(f),bp:b.phase,bl:b.last,bd:b.drop?1:0,dn:[IN[0].down?1:0,IN[1].down?1:0],ch:[+IN[0].ch.toFixed(2),+IN[1].ch.toFixed(2)]};
 }
 function netTick(){
- frameN++;if(!NET.open)return;
+ frameN++;if(!NET.open){$('netw').classList.add('hidden');return}
+ $('netw').classList.toggle('hidden',!(GM.pl.length&&NET.rx&&performance.now()-NET.rx>2500));
  if(GM.pl.length&&NET.rx&&performance.now()-NET.rx>10000){netClosed();return}
  if(frameN&1)return;
  if(NET.role==='host'&&GM.pl.length)NET.send(snapshot());
@@ -931,15 +977,16 @@ function netMsg(m){
 }
 /* --- conexión --- */
 function onMsg(k,err,a){const e=$('onMsg');e.textContent=t(k,a);e.style.color=err?'#ff9a8a':''}
-function netFail(k,a){NET.close();NET.role=null;NET.open=false;NET.tx=null;$('bHost').disabled=false;$('bJoin').disabled=false;$('onCodeShow').classList.add('hidden');$('bCopy').classList.add('hidden');onMsg(k,true,a)}
+function showRetry(){$('bRetry').classList.toggle('hidden',!NET.last)}
+function netFail(k,a){$('netw').classList.add('hidden');NET.close();NET.role=null;NET.open=false;NET.tx=null;$('bHost').disabled=false;$('bJoin').disabled=false;$('onCodeShow').classList.add('hidden');$('bCopy').classList.add('hidden');showRetry();onMsg(k,true,a)}
 function netOpen(){
  NET.open=true;NET.rx=performance.now();
  if(NET.role==='host'){GM.last={vs:'net-host'};startMatch(GM.last)}else onMsg('n_connected')
 }
 function netClosed(){
- if(!NET.role)return;const was=GM.mode!=='menu';
+ if(!NET.role)return;$('netw').classList.add('hidden');const was=GM.mode!=='menu';
  toMenu();showScreen('online');$('bHost').disabled=false;$('bJoin').disabled=false;$('onCodeShow').classList.add('hidden');$('bCopy').classList.add('hidden');
- onMsg(was?'n_gone':'n_closed',true);
+ showRetry();onMsg(was?'n_gone':'n_closed',true);
 }
 function loadPeer(ok,fail){
  if(window.Peer)return ok();
@@ -963,26 +1010,42 @@ function peerTransport(role,code){
  else{peer.on('open',()=>wire(peer.connect(id,{reliable:true})));setTimeout(()=>{if(NET.role==='guest'&&!NET.open)netFail('n_timeout')},15000)}
 }
 function showCode(code){
+ $('bCopy').dataset.t=navigator.share?'on_share':'on_copy';$('bCopy').textContent=t($('bCopy').dataset.t);
  const e=$('onCodeShow');e.textContent=code;e.classList.remove('hidden');$('bCopy').classList.remove('hidden');
  onMsg('n_show');
 }
 function startNet(role,code){
- NET.role=role;NET.open=false;NET.code=code;NET.tx=null;$('bHost').disabled=true;$('bJoin').disabled=true;onMsg(role==='host'?'n_creating':'n_connecting');
+ NET.role=role;NET.open=false;NET.code=code;NET.tx=null;NET.last={role,code};$('bRetry').classList.add('hidden');$('bHost').disabled=true;$('bJoin').disabled=true;onMsg(role==='host'?'n_creating':'n_connecting');
  if(/[?&]net=bc\b/.test(location.search)&&window.BroadcastChannel)return bcTransport(role,code);
  loadPeer(()=>peerTransport(role,code),()=>netFail('n_noload'));
 }
 const roomLink=()=>location.href.split('#')[0].replace(/[?&]sala=[A-Za-z]+/,'').replace(/\?$/,'')+(location.search.replace(/[?&]sala=[A-Za-z]+/,'')?'&':'?')+'sala='+NET.code;
 $('bOnline').onclick=()=>{initAudio();showScreen('online')};
-$('bOnBack').onclick=()=>{NET.close();NET.role=null;NET.open=false;$('bHost').disabled=false;$('bJoin').disabled=false;$('onCodeShow').classList.add('hidden');$('bCopy').classList.add('hidden');onMsg('on_msg');showScreen('menu')};
+$('bOnBack').onclick=()=>{NET.last=null;$('bRetry').classList.add('hidden');NET.close();NET.role=null;NET.open=false;$('bHost').disabled=false;$('bJoin').disabled=false;$('onCodeShow').classList.add('hidden');$('bCopy').classList.add('hidden');onMsg('on_msg');showScreen('menu')};
 $('bHost').onclick=()=>{initAudio();const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];startNet('host',c)};
 $('bJoin').onclick=()=>{initAudio();const c=$('onCode').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){onMsg('n_code4',true);return}startNet('guest',c)};
 $('onCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^a-zA-Z]/g,'').toUpperCase()});
-$('bCopy').onclick=()=>{const l=roomLink();try{navigator.clipboard.writeText(l).then(()=>onMsg('n_copied'),()=>onMsg(l))}catch(e){onMsg(l)}};
+$('bRetry').onclick=()=>{initAudio();const L=NET.last;if(!L)return;if(L.role==='host')$('bHost').onclick();else startNet('guest',L.code)};
+$('bCopy').onclick=()=>{const l=roomLink();if(navigator.share){navigator.share({title:t('ttl'),text:t('n_invite',NET.code),url:l}).catch(()=>{});return}try{navigator.clipboard.writeText(l).then(()=>onMsg('n_copied'),()=>onMsg(l))}catch(e){onMsg(l)}};
 $('bAgain').addEventListener('click',()=>{if(GM.vs==='net-guest'){NET.send({k:'rematch'});$('bAgain').textContent=t('again_sent')}});
 (function(){const m=/[?&]sala=([A-Za-z]{4})/.exec(location.search);if(m){$('onCode').value=m[1].toUpperCase();setTimeout(()=>{showScreen('online');onMsg('n_joining',false,m[1].toUpperCase());$('bJoin').click()},50)}})();
 /* ===== 14. PANTALLAS ===== */
-const SCREENS=['menu','camp','quick','how','online','pausescr','endscr'];
-function showScreen(id){for(const s of SCREENS)$(s).classList.toggle('hidden',s!==id);document.body.classList.toggle('ingame',id==null||id==='pausescr')}
+const SCREENS=['menu','camp','quick','how','online','pausescr','endscr','tut'];
+function showScreen(id){$('rpl').classList.add('hidden');for(const s of SCREENS)$(s).classList.toggle('hidden',s!==id);document.body.classList.toggle('ingame',id==null||id==='pausescr')}
+/* Tutorial de la primera partida: 3 pasos, se muestra una sola vez (S.tut) */
+let tutI=0;
+const TUT_SVG=[
+ '<svg viewBox="0 0 120 70"><rect x="5" y="40" width="110" height="26" rx="3" fill="#3d5a45"/><circle cx="60" cy="58" r="9" fill="rgba(178,38,30,.25)" stroke="#fff" stroke-width="2.4"/><circle cx="60" cy="58" r="9" fill="none" stroke="#b3261e" stroke-width="1.4"/><circle cx="60" cy="22" r="6" fill="#f3ead1" stroke="#222"/><path d="M60 30V52" stroke="#f3ead1" stroke-dasharray="3 3" opacity=".6"/><path d="M12 24h14M19 17v14" stroke="#fff" stroke-width="2" opacity=".7"/></svg>',
+ '<svg viewBox="0 0 120 70"><circle cx="60" cy="35" r="26" fill="none" stroke="#e8dfc6" stroke-width="3" opacity=".5"/><circle cx="60" cy="35" r="17" fill="#b3261e" stroke="#4a0e0a" stroke-width="3"/><text x="60" y="40" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="1">ESKU</text></svg>',
+ '<svg viewBox="0 0 120 70"><rect x="10" y="4" width="100" height="62" fill="#1d2024"/><rect x="10" y="4" width="100" height="9" fill="#8e949a"/><rect x="10" y="13" width="100" height="8" fill="#b3261e" opacity=".55"/><rect x="10" y="21" width="100" height="30" fill="#2f7d4c" opacity=".55"/><rect x="10" y="51" width="100" height="6" fill="#b3261e" opacity=".55"/><rect x="10" y="57" width="100" height="9" fill="#8e949a" opacity=".55"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M97 15l5 5M102 15l-5 5M97 52l5 5M102 52l-5 5"/></g><path d="M46 36l6 6 12-14" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+function showTut(){tutI=0;$('sub').classList.add('hidden');GM.prev=GM.mode;GM.mode='pause';drawTut();showScreen('tut')}
+function drawTut(){
+ $('tutImg').innerHTML=TUT_SVG[tutI];$('tutH').textContent=t('tut'+tutI+'_t');$('tutP').innerHTML=t('tut'+tutI+'_d');
+ $('tutNext').textContent=tutI<2?t('next'):t('play');
+ document.querySelectorAll('#tutDots i').forEach((d,i)=>d.classList.toggle('on',i===tutI))}
+function endTut(){S.tut=1;save();GM.mode=GM.prev||'serve';showScreen(null)}
+$('tutNext').onclick=()=>{if(tutI<2){tutI++;drawTut()}else endTut()};
+$('tutSkip').onclick=endTut;
 function card(r,i,status,locked,fn){
  const d=document.createElement('div');d.className='card'+(locked?' lock':'');
  d.innerHTML='<b>'+r.n+'</b><span>'+'★'.repeat(i+1)+'☆'.repeat(3-i)+'<br>'+t('lv'+i)+' · '+t('to',r.target)+'</span><i class="st">'+status+'</i>';
@@ -997,7 +1060,7 @@ function buildQuick(){
  RIVALS.forEach((r,i)=>row.appendChild(card(r,i,'',false,()=>{GM.last={vs:'cpu',camp:false,idx:i,diff:S.diff};startMatch(GM.last)})));
 }
 function toMenu(){
- wakeOff();NET.close();NET.role=null;NET.open=false;NET.tx=null;NET.conn=null;$('bexit').classList.add('hidden');$('bpause').classList.remove('hidden');
+ campLabel();wakeOff();NET.close();NET.role=null;NET.open=false;NET.tx=null;NET.conn=null;$('bexit').classList.add('hidden');$('bpause').classList.remove('hidden');
  GM.mode='menu';GM.vs='cpu';GM.pl=[];GM.trail.length=0;$('hud').classList.add('hidden');$('ctl').classList.add('hidden');$('sub').classList.add('hidden');showScreen('menu');
 }
 function pause(on){
@@ -1029,7 +1092,9 @@ $('bAgain').onclick=()=>{if(GM.vs==='net-guest')return;startMatch(GM.last)};
 $('bNext').onclick=()=>{GM.last={vs:'cpu',camp:true,idx:GM.rivalIdx+1};startMatch(GM.last)};
 /* ===== 15. EVENTOS ===== */
 const HITK={Space:0,KeyF:0,KeyJ:0,Enter:1,NumpadEnter:1,Numpad0:1,Period:1};
-addEventListener('keydown',e=>{
+addEventListener('pointerdown',()=>{if(GM.mode==='replay')endReplay()});
+addEventListener('keydown',e=>{if(GM.mode==='replay'){endReplay();e.preventDefault();return}
+
  if(e.code in HITK&&!e.repeat){
   let i=HITK[e.code];if(GM.vs!=='2p'||e.code==='Space')i=0;
   if(GM.vs!=='2p'&&(e.code==='Enter'||e.code==='NumpadEnter')&&GM.mode==='menu')return;
