@@ -665,11 +665,15 @@ function endMatch(){
  $('bNext').classList.toggle('hidden',!next);showScreen('endscr');
 }
 function placeCtl(){ // en móvil vertical: botones pegados al borde derecho y marcador lo más grande que quepa a su izquierda
- const c=$('ctl'),bd=$('board');
+ const c=$('ctl'),bd=$('board'),hd=$('hud');
  if(matchMedia('(max-width:600px) and (min-height:521px)').matches&&bd.offsetWidth>0){
   const avail=innerWidth-8-6-c.offsetWidth-8,s=Math.max(.5,Math.min(.9,avail/bd.offsetWidth));
-  bd.style.transform='scale('+s+')';bd.style.transformOrigin='top left'}
- else{bd.style.transform='';bd.style.transformOrigin=''}}
+  bd.style.transform='scale('+s+')';bd.style.transformOrigin='top left';hd.style.justifyContent='';hd.style.paddingRight=''}
+ else if(matchMedia('(max-height:520px)').matches&&bd.offsetWidth>0&&c.offsetWidth>0){
+  // horizontal: el marcador va pegado a los botones (como en vertical), arriba a la derecha
+  bd.style.transform='';bd.style.transformOrigin='top right';hd.style.justifyContent='flex-end';
+  hd.style.paddingRight=Math.max(8,innerWidth-c.getBoundingClientRect().left+8)+'px'}
+ else{bd.style.transform='';bd.style.transformOrigin='';hd.style.justifyContent='';hd.style.paddingRight=''}}
 function updateHUD(){requestAnimationFrame(placeCtl);setTimeout(placeCtl,120);
  for(let i=0;i<2;i++){$('nm'+i).textContent=NAMES[i];$('pt'+i).textContent=GM.score[i];$('sv'+i).classList.toggle('on',GM.server===i);$('col'+i).style.background=GM.pl[i]?GM.pl[i].col:'#888'}
  $('tg').textContent=GM.target;
