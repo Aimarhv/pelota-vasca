@@ -9,6 +9,7 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - Trinquete con perspectiva: frontis, chapa, galería con rejillas, focos y líneas de cancha.
 - **Campeonato** con cuatro rivales de dificultad creciente (Mikel, Amaia, Iñaki y Txapeldun). El progreso se guarda en el navegador.
 - **Partido rápido** contra cualquier rival y **dos jugadores** en el mismo teclado.
+- **Online con un amigo**, cada uno en su móvil u ordenador, con un código de 4 letras o un enlace.
 - Golpeo con tres fuerzas: **suave (dejada)**, **normal** y **fuerte**.
 - Efectos: cámara lenta al ganar el tanto, destellos, sacudida de cámara, polvo, marcador animado y sonido procedural (sin archivos de audio).
 - Funciona en ordenador y móvil (joystick y botón táctiles).
@@ -48,6 +49,12 @@ En un partido contra la CPU valen tanto WASD como las flechas, y `Espacio`, `F` 
 
 **Dirección:** con la dirección pulsada al soltar, izquierda o derecha cruza la pelota, arriba hace un globo y abajo un tiro raso.
 
+## Online
+
+Pulsa **Online con un amigo**. Uno crea la partida y le manda el código (o el enlace) al otro. Quien crea la partida es el rojo y quien entra es el azul. Los controles son los de un solo jugador.
+
+La conexión es directa entre los dos navegadores con [PeerJS](https://peerjs.com/) (WebRTC); el servicio público de PeerJS solo se usa para emparejarlos. El anfitrión ejecuta toda la simulación y el invitado le envía sus controles, así que la partida puede notar algo de retraso según la conexión. Necesita internet y servir el juego desde una página normal, por ejemplo GitHub Pages. Con `?net=bc` en la URL se puede probar entre dos pestañas del mismo navegador sin red.
+
 ## Ejecutar
 
 Abre `index.html` en el navegador. Para servirlo en local:
@@ -61,7 +68,7 @@ También se puede publicar tal cual con GitHub Pages (rama `main`, carpeta raíz
 
 ## Tecnología
 
-HTML, CSS y JavaScript sin librerías. Dibujo con `canvas` 2D y proyección en perspectiva hecha a mano, audio con Web Audio y guardado en `localStorage`. Las fuentes (Playfair Display y Oswald) se cargan desde Google Fonts y, si no están disponibles, se usan fuentes del sistema.
+HTML, CSS y JavaScript. Sin librerías salvo PeerJS, que se carga solo al usar el modo online. Dibujo con `canvas` 2D y proyección en perspectiva hecha a mano, audio con Web Audio y guardado en `localStorage`. Las fuentes (Playfair Display y Oswald) se cargan desde Google Fonts y, si no están disponibles, se usan fuentes del sistema.
 
 ## Licencia
 
