@@ -850,7 +850,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)
 addEventListener('resize',resize);
 addEventListener('contextmenu',e=>e.preventDefault());
 if('ontouchstart' in window||matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
-const PHONE=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches; // móvil/tablet sin ratón ni teclado
+const PHONE=matchMedia('(pointer:coarse)').matches||matchMedia('(hover:none)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent); // móvil/tablet (también con S Pen)
 if(PHONE||/[?&]phone=1/.test(location.search)){document.body.classList.add('nokeys');$('b2p').disabled=true}
 (function(){ // joystick táctil
  const st=$('stick'),kn=$('knob');let id=null;
