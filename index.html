@@ -628,7 +628,7 @@ function placeCtl(){ // en móvil vertical: botones pegados al borde derecho y m
  if(matchMedia('(max-width:600px) and (min-height:521px)').matches&&bd.offsetWidth>0){
   const avail=innerWidth-8-6-c.offsetWidth-8,s=Math.max(.5,Math.min(.9,avail/bd.offsetWidth));
   bd.style.transform='scale('+s+')';bd.style.transformOrigin='top left'}
- else bd.style.transform=''}
+ else{bd.style.transform='';bd.style.transformOrigin=''}}
 function updateHUD(){requestAnimationFrame(placeCtl);setTimeout(placeCtl,120);
  for(let i=0;i<2;i++){$('nm'+i).textContent=NAMES[i];$('pt'+i).textContent=GM.score[i];$('sv'+i).classList.toggle('on',GM.server===i);$('col'+i).style.background=GM.pl[i]?GM.pl[i].col:'#888'}
  $('tg').textContent=GM.target;
