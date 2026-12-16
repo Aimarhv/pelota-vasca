@@ -67,10 +67,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  align-items:center;justify-content:center;flex-direction:column;font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--cream);touch-action:none;
  background:radial-gradient(circle at 35% 30%,#d4463b,#8f1d16);border:3px solid #2d1c0e;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 6px 0 #2d1c0e,0 12px 20px rgba(0,0,0,.5)}
 #hitbtn small{font-size:10px;letter-spacing:.2em;opacity:.8}#hitbtn.dn{transform:translateY(4px)}
-body.touch #stick,body.touch #hitbtn{display:flex}body.touch #sub{display:none}
+body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{display:none}
 @keyframes ptpop{0%{transform:scale(1)}30%{transform:scale(1.7);color:#ffd36a}100%{transform:scale(1)}}.pt.pop{animation:ptpop .55s ease-out}
 .code{font-family:Oswald,sans-serif;font-weight:700;font-size:24px;letter-spacing:.4em;text-align:center;text-transform:uppercase;width:150px;padding:9px 6px 9px 16px;border-radius:7px;border:2px solid #2d1c0e;background:#efe6cf;color:#2a1a0c;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);user-select:text;-webkit-user-select:text}
-@media (max-height:520px){.screen{gap:7px;padding:8px 70px}.plaque{padding:8px 24px 8px}.plaque h1{font-size:clamp(26px,9vh,44px)}.plaque small{margin-top:4px;font-size:11px}.stripe{margin-top:4px;height:4px}
+@media (max-height:520px){.screen#menu{padding-top:8px}.screen{gap:7px;padding:8px 70px}.plaque{padding:8px 24px 8px}.plaque h1{font-size:clamp(26px,9vh,44px)}.plaque small{margin-top:4px;font-size:11px}.stripe{margin-top:4px;height:4px}
  .btn{padding:7px 16px;font-size:16px;width:min(60vw,320px)}.btn.small{padding:6px 14px;font-size:13px}.nk{margin-top:0}.tools{top:6px;right:6px;gap:5px}.tools button{min-width:34px;height:34px;padding:0 7px}.card{padding:8px 6px}}
  #boot{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(ellipse at 50% 40%,#2a1d12,#080503 75%);transition:opacity .6s ease,visibility .6s}
  #boot.out{opacity:0;visibility:hidden}
@@ -89,6 +89,7 @@ body.touch #stick,body.touch #hitbtn{display:flex}body.touch #sub{display:none}
  @keyframes by{from{top:0}to{top:62px}}
  @keyframes bfill{to{width:100%}}
  @keyframes bin{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.screen#menu{padding-top:64px}
 .tools{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px;z-index:11}
 .tools button,#ctl button{font-family:inherit;min-width:40px;height:40px;padding:0 10px;border-radius:8px;border:2px solid #2d1c0e;color:var(--cream);font-size:16px;cursor:pointer;background:linear-gradient(var(--wood2),var(--wood));box-shadow:0 3px 0 #2d1c0e}
 .tools button{font-weight:700;font-size:15px;letter-spacing:.06em}
@@ -963,7 +964,7 @@ $('bAgain').addEventListener('click',()=>{if(GM.vs==='net-guest'){NET.send({k:'r
 (function(){const m=/[?&]sala=([A-Za-z]{4})/.exec(location.search);if(m){$('onCode').value=m[1].toUpperCase();setTimeout(()=>{showScreen('online');onMsg('n_joining',false,m[1].toUpperCase());$('bJoin').click()},50)}})();
 /* ===== 14. PANTALLAS ===== */
 const SCREENS=['menu','camp','quick','how','online','pausescr','endscr'];
-function showScreen(id){for(const s of SCREENS)$(s).classList.toggle('hidden',s!==id)}
+function showScreen(id){for(const s of SCREENS)$(s).classList.toggle('hidden',s!==id);document.body.classList.toggle('ingame',id==null||id==='pausescr')}
 function card(r,i,status,locked,fn){
  const d=document.createElement('div');d.className='card'+(locked?' lock':'');
  d.innerHTML='<b>'+r.n+'</b><span>'+'★'.repeat(i+1)+'☆'.repeat(3-i)+'<br>'+t('lv'+i)+' · '+t('to',r.target)+'</span><i class="st">'+status+'</i>';
