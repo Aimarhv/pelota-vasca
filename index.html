@@ -92,10 +92,8 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 .screen#menu{padding-top:64px}
 @media (max-width:600px) and (min-height:521px){
  #hud{justify-content:flex-start;padding-left:max(8px,env(safe-area-inset-left))}
- #board{transform:scale(.7);transform-origin:top left}
- #ctl{gap:5px}#ctl button{width:36px;min-width:36px;height:36px;padding:0;font-size:14px}
+ #ctl{gap:5px;right:max(6px,env(safe-area-inset-right))}#ctl button{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important;font-size:14px}
 }
-@media (max-width:400px) and (min-height:521px){#board{transform:scale(.6)}}
 @media (max-height:520px){
  #board{transform:scale(.62);transform-origin:top center}
  #hud{top:max(6px,env(safe-area-inset-top))}
@@ -625,9 +623,12 @@ function endMatch(){
  $('endSt').innerHTML=statsHTML(GM.st,0,GM.vs==='2p');
  $('bNext').classList.toggle('hidden',!next);showScreen('endscr');
 }
-function placeCtl(){ // en móvil vertical, los botones van pegados al marcador
- const c=$('ctl'),b=$('board').getBoundingClientRect();
- if(matchMedia('(max-width:600px) and (min-height:521px)').matches&&b.width>0){c.style.left=(b.right+8)+'px';c.style.right='auto'}else{c.style.left='';c.style.right=''}}
+function placeCtl(){ // en móvil vertical: botones pegados al borde derecho y marcador lo más grande que quepa a su izquierda
+ const c=$('ctl'),bd=$('board');
+ if(matchMedia('(max-width:600px) and (min-height:521px)').matches&&bd.offsetWidth>0){
+  const avail=innerWidth-8-6-c.offsetWidth-8,s=Math.max(.5,Math.min(.9,avail/bd.offsetWidth));
+  bd.style.transform='scale('+s+')';bd.style.transformOrigin='top left'}
+ else bd.style.transform=''}
 function updateHUD(){requestAnimationFrame(placeCtl);setTimeout(placeCtl,120);
  for(let i=0;i<2;i++){$('nm'+i).textContent=NAMES[i];$('pt'+i).textContent=GM.score[i];$('sv'+i).classList.toggle('on',GM.server===i);$('col'+i).style.background=GM.pl[i]?GM.pl[i].col:'#888'}
  $('tg').textContent=GM.target;
