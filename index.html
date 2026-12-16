@@ -293,16 +293,6 @@ function buildBG(){
    sideBand(c,x,0,TIN,0,ZF,'#2e353a');line3(c,P(x,TIN,0),P(x,TIN,ZF),'rgba(235,235,230,.7)',1.5);
   }
  }
- // tejadillo sobre el público
- {const x0=-HW,x1=-HW+RW,y1=RY0-RS*RW;
-  let tg=c.createLinearGradient(P(x0,RY0,0).x,0,P(x1,y1,0).x,0);tg.addColorStop(0,'#5a2a1c');tg.addColorStop(1,'#a2502f');
-  poly(c,[P(x0,RY0,0),P(x1,y1,0),P(x1,y1,ZF),P(x0,RY0,ZF)],tg);
-  for(let z=0;z<=ZF;z+=.6)line3(c,P(x0,RY0,z),P(x1,y1,z),'rgba(0,0,0,.28)',1);
-  for(let k=1;k<4;k++){const a=k/4;line3(c,P(x0+RW*a,RY0-RS*RW*a,0),P(x0+RW*a,RY0-RS*RW*a,ZF),'rgba(0,0,0,.2)',1)}
-  poly(c,[P(x1,y1,0),P(x1,y1-.5,0),P(x1,y1-.5,ZF),P(x1,y1,ZF)],'rgba(22,14,10,.78)');
-  for(let z=0;z<=ZF;z+=.35)line3(c,P(x1,y1,z),P(x1,y1-.5,z),'rgba(190,120,70,.35)',1);
-  line3(c,P(x1,y1-.5,0),P(x1,y1-.5,ZF),'#d9732e',2);line3(c,P(x1,y1,0),P(x1,y1,ZF),'#d9732e',2);
-  poly(c,[P(x0,RY0-.02,0),P(x0,RY0-.4,0),P(x0,RY0-.4,ZF),P(x0,RY0-.02,ZF)],'rgba(0,0,0,.35)');}
  // frontis
  const fa=P(-HW,H,0),fb=P(HW,0,0),fw=fb.x-fa.x,fh=fb.y-fa.y,s0=P(0,0,0).s;
  let g=c.createLinearGradient(0,fa.y,0,fb.y);g.addColorStop(0,'#16191d');g.addColorStop(.6,'#1d2126');g.addColorStop(1,'#121418');
@@ -433,13 +423,6 @@ function stepBall(b,dt){
  }
  if(b.x>HW-R&&b.vx>0){b.x=HW-R;b.vx*=-.82;EV.push('side')}
  else if(b.x<-HW+R&&b.vx<0){b.x=-HW+R;b.vx*=-.82;EV.push('side')}
- // tejadillo sobre el público (lado izquierdo): rampa inclinada donde la pelota rebota y sigue en juego
- {const u=b.x+HW;
-  if(u<RW+R){const yr=RY0-RS*clamp(u,0,RW),d=b.y-yr;
-   if(d>=0&&d<R+.05&&b.vy<=0){b.y=yr+R+.05;
-    if(b.vy<-1.4){b.vy=-b.vy*.55;b.vx+=1.2+Math.min(3,b.vy*.4);EV.push('roof')}else{b.vy=0;b.vx+=G*RS*dt*1.6} // reposo: resbala hacia la pista
-   }
-   else if(d<0&&d>-(R+.05)&&b.vy>0){b.y=yr-R-.05;b.vy=-b.vy*.45;b.vx+=1;EV.push('roof')}}}
  if(b.z>L-.3&&b.vz>0){b.z=L-.3;b.vz*=-.55;EV.push('back')}
  if(b.y<R&&b.vy<0){
   const imp=-b.vy;b.y=R;b.vy=imp*.74;b.vx*=.94;b.vz*=.94;
@@ -519,7 +502,7 @@ function handleEvents(){
   if(e==='wall'){Sfx.wall(v,pan);GM.wflash.push({x:b.x,y:b.y,t:0,a:v});if(v>.7)for(let k=0;k<5;k++)GM.parts.push({x:b.x,y:b.y,z:.2,vx:rnd(-2,2),vy:rnd(-1,2),vz:rnd(.5,3),life:.4,c:'#d9d6cc'});GM.marks.push({x:b.x,y:b.y,t0:GM.t});if(GM.marks.length>26)GM.marks.shift();if(b.phase==='toFront'){b.phase='live';b.bounces=0}GM.rings.push({x:b.x,y:b.y,z:0,t:0,col:'#fff',wall:1})}
   else if(e==='chapa'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase==='toFront')award(1-b.last,'r_chapa');return}
   else if(e==='out'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase==='toFront')award(1-b.last,'r_out');return}
-  else if(e==='side'||e==='roof')Sfx.side(v,pan);
+  else if(e==='side')Sfx.side(v,pan);
   else if(e==='floor'||e==='dead'){
    Sfx.floor(v,pan);for(let k=0;k<4;k++)GM.parts.push({x:b.x,y:.1,z:b.z,vx:rnd(-1,1),vy:rnd(.5,1.8),vz:rnd(-1,1),life:.4,c:'#d8d0b8'});
    if(b.phase==='toFront'){award(1-b.last,'r_floor');return}
@@ -798,7 +781,7 @@ function render(){
  if(GM.shake>0)cx.translate(rnd(-1,1)*GM.shake*5,rnd(-1,1)*GM.shake*5);
  if(GM.punch>0){const z=1+GM.punch*.035;cx.translate(V.w/2,V.h/2);cx.scale(z,z);cx.translate(-V.w/2,-V.h/2)}
  for(const f of GM.wflash){const p=P(f.x,f.y,0),k=f.t/.3,gr=cx.createRadialGradient(p.x,p.y,2,p.x,p.y,p.s*(1.2+k*1.6));gr.addColorStop(0,'rgba(255,245,220,'+(.55*f.a*(1-k))+')');gr.addColorStop(1,'rgba(255,245,220,0)');cx.fillStyle=gr;cx.fillRect(p.x-p.s*3,p.y-p.s*3,p.s*6,p.s*6)}
- drawMarks();drawCrowd();
+ drawMarks();
  const b=GM.ball,live=GM.pl.length>0;
  // marcador de caída: ayuda a anticipar dónde golpear
  if(live&&GM.mode==='rally'&&b.phase==='live'&&b.last>=0&&(GM.vs==='2p'||(GM.vs==='net-guest'?b.last===0:b.last===1))){
