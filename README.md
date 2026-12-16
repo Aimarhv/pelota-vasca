@@ -1,0 +1,68 @@
+# Pelota Vasca
+
+Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin dependencias ni instalación: ábrelo y juega.
+
+![Menú](docs/menu.jpg)
+
+## Características
+
+- Trinquete con perspectiva: frontis, chapa, galería con rejillas, focos y líneas de cancha.
+- **Campeonato** con cuatro rivales de dificultad creciente (Mikel, Amaia, Iñaki y Txapeldun). El progreso se guarda en el navegador.
+- **Partido rápido** contra cualquier rival y **dos jugadores** en el mismo teclado.
+- Golpeo con tres fuerzas: **suave (dejada)**, **normal** y **fuerte**.
+- Efectos: cámara lenta al ganar el tanto, destellos, sacudida de cámara, polvo, marcador animado y sonido procedural (sin archivos de audio).
+- Funciona en ordenador y móvil (joystick y botón táctiles).
+
+| Partido | Móvil |
+|---|---|
+| ![Partido](docs/partido.jpg) | ![Móvil](docs/movil.jpg) |
+
+## Cómo se juega
+
+Los dos pelotaris golpean la pelota contra el frontis por turnos.
+
+**Pierdes el tanto si:**
+
+- la pelota bota antes de tocar el frontis;
+- da en la chapa o sale por arriba;
+- bota antes de la línea corta;
+- no la devuelves antes del segundo bote.
+
+**Saque:** debe botar pasada la segunda línea blanca. Dos faltas son un tanto para el rival. Se juega a 6, 8 o 10 tantos según el rival.
+
+### Controles
+
+| Acción | Jugador 1 (rojo) | Jugador 2 (azul) | Móvil |
+|---|---|---|---|
+| Moverse y apuntar | `W` `A` `S` `D` | Flechas | Joystick |
+| Golpear | `F` (o `Espacio`) | `Enter` | Botón ESKU |
+| Pausa | `Esc` o `P` | | Botón de pausa |
+
+En un partido contra la CPU valen tanto WASD como las flechas, y `Espacio`, `F` o `Enter` para golpear.
+
+**Golpear:** mantén pulsado y suelta cuando la pelota llegue a tu mano. La barra sobre tu cabeza marca la fuerza:
+
+- verde: suave, la pelota cae pegada al frontis (dejada);
+- amarillo: normal;
+- rojo: fuerte, rápida y profunda, pero menos precisa.
+
+**Dirección:** con la dirección pulsada al soltar, izquierda o derecha cruza la pelota, arriba hace un globo y abajo un tiro raso.
+
+## Ejecutar
+
+Abre `index.html` en el navegador. Para servirlo en local:
+
+```bash
+python3 -m http.server 8000
+# abre http://localhost:8000
+```
+
+También se puede publicar tal cual con GitHub Pages (rama `main`, carpeta raíz).
+
+## Tecnología
+
+HTML, CSS y JavaScript sin librerías. Dibujo con `canvas` 2D y proyección en perspectiva hecha a mano, audio con Web Audio y guardado en `localStorage`. Las fuentes (Playfair Display y Oswald) se cargan desde Google Fonts y, si no están disponibles, se usan fuentes del sistema.
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
