@@ -19,7 +19,7 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - **Estadísticas** al terminar (golpes, fuertes, dejadas, intercambio más largo y récord).
 - **Música y efectos** se activan por separado; en el móvil vibra al golpear y mantiene la pantalla encendida.
 - Funciona en ordenador y móvil (joystick y botón táctiles).
-- **Instalable como app** (PWA, pantalla completa) y botón de pantalla completa.
+- Instalable como app (PWA, pantalla completa) desde el menú del navegador y botón de pantalla completa.
 
 | Partido | Móvil |
 |---|---|
