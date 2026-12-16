@@ -115,6 +115,14 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 .btn.small.on{background:linear-gradient(#c93a30,#8f1d16)}
 #endSt{font-size:clamp(12px,2.4vw,15px);letter-spacing:.08em;line-height:1.6;color:#e8dfc6;background:rgba(0,0,0,.35);padding:8px 16px;border-radius:8px}
 #endSt b{color:#fff}
+
+/* revisión de bordes: pantallas bajas y texto de ayuda con scroll propio */
+#howTxt{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#how .row .btn{min-width:0}
+@media (max-height:640px) and (orientation:portrait){.screen#menu{padding-top:54px;gap:9px}#menu .btn,#menu .btn.small{min-height:52px;padding:8px 16px}.tile{min-height:62px}.plaque{padding:10px 24px 8px}.plaque h1{font-size:clamp(28px,9vw,44px)}}
+@media (max-height:520px){#howTxt{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}#camp .sub,#quick .sub{display:none}#camp .plaque,#quick .plaque{padding:6px 20px!important}}
+#tutBtns{display:flex;flex-direction:column;gap:12px;align-items:center}
+@media (max-height:520px){#tutBtns{flex-direction:row;gap:10px}.tutc{width:min(88vw,560px);padding:10px 18px}.tutc svg{width:110px;padding:3px}.tutc h3{margin:6px 0 2px}.tutc p{margin:2px 0;font-size:13px;line-height:1.35}#tutDots{margin-top:6px}#tut.screen{gap:8px;padding:6px}}
 </style>
 </head>
 <body>
@@ -173,12 +181,12 @@ body.touch.ingame #stick,body.touch.ingame #hitbtn{display:flex}body.touch #sub{
 </div>
 <div id="tut" class="screen hidden">
  <div class="how tutc"><div id="tutImg"></div><h3 id="tutH"></h3><p id="tutP"></p><div id="tutDots"><i></i><i></i><i></i></div></div>
- <button class="btn red small" id="tutNext"></button><button class="btn small" id="tutSkip" data-t="tut_skip">Saltar</button>
+ <div id="tutBtns"><button class="btn red small" id="tutNext"></button><button class="btn small" id="tutSkip" data-t="tut_skip">Saltar</button></div>
 </div>
 <div id="how" class="screen hidden">
  <div class="how" id="howTxt" data-t="how_html"></div>
- <button class="btn red small" id="bTut" data-t="tut_see">Ver tutorial</button>
- <button class="btn small" data-back data-t="back">← Volver</button>
+ <div class="row"><button class="btn red small" id="bTut" data-t="tut_see">Ver tutorial</button>
+ <button class="btn small" data-back data-t="back">← Volver</button></div>
 </div>
 <div id="pausescr" class="screen hidden">
  <div class="plaque" style="padding:14px 28px"><h1 style="font-size:clamp(26px,6vw,46px)" data-t="pause_t">PAUSA</h1></div>
