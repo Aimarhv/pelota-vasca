@@ -245,7 +245,7 @@ const Sfx={
  cheer(){if(!AC)return; // ovación del público: rugido con formantes + palmas
   [[650,.5],[1050,.4],[1650,.25]].forEach(([f,g],i)=>setTimeout(()=>noiseHit(1.9,f,1.1,.8*g,'bandpass'),i*60));
   for(let i=0;i<26;i++)setTimeout(()=>noiseHit(.04,2200+Math.random()*1500,.9,.22+Math.random()*.15,'bandpass',(Math.random()-.5)*1.4),250+i*55+Math.random()*40)},
- vamos(){try{if(!S.sfx||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance('¡Vamos!');u.lang='es-ES';u.pitch=.7;u.rate=1.15;u.volume=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},
+ celebrate(){this.cheer();[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,f,.28,.16,'triangle'),i*90))}, // ovación + campanilla de alegría
  win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f,.4,.2,'triangle'),i*140))}
 };
 /* ===== 4. VISTA (proyección con perspectiva) ===== */
@@ -341,7 +341,7 @@ const D={es:{
  pause_t:'PAUSA',resume:'Seguir',quit:'Salir al menú',again:'Revancha',ask_again:'Pedir revancha',again_sent:'Revancha pedida…',next:'Siguiente',menu:'Menú',
  lv0:'Novato',lv1:'Aficionada',lv2:'Profesional',lv3:'Campeón',to:n=>'a '+n,to_s:'A',beaten:'★ VENCIDO',nextc:'SIGUIENTE',
  play:'¡A JUGAR!',pt_you:'¡PUNTO!',pt_rival:'PUNTO RIVAL',pt_friend:'PUNTO DEL AMIGO',pt_j:n=>'¡Punto J'+n+'!',fault:'FALTA',strong:'¡FUERTE!',drop:'DEJADA',perfect:'¡PERFECTO!',
- r_chapa:'Toca la banda roja de abajo (chapa)',r_out:'Toca la banda roja de arriba: fuera',r_ceil:'Toca el techo: fuera',r_floor:'Bota antes de tocar el frontis',r_fault2:'Segunda falta de saque',
+ r_chapa:'Toca la banda roja de abajo (chapa)',r_out:'Toca la banda roja de arriba: fuera',r_ceil:'Toca el techo: fuera',r_side:'Toca la banda roja de la pared lateral: fuera',r_floor:'Bota antes de tocar el frontis',r_fault2:'Segunda falta de saque',
  r_serve:'El saque debe botar pasada la línea de saque',r_short:'Pelota corta: bota antes de la línea corta',r_double:'Doble bote',
  h_serve:'MANTÉN LA TECLA DE GOLPEAR Y SUÉLTALA PARA SACAR',h_2p:s=>'J1 ROJO: WASD + F   ·   J2 AZUL: FLECHAS + ENTER   ·   '+(s===0?'SACA J1':'SACA J2')+' (MANTÉN Y SUELTA)',
  you:'Tú',you_up:'TÚ',p1:'Jugador 1',p2:'Jugador 2',friend:'Amigo',
@@ -370,7 +370,7 @@ const D={es:{
  pause_t:'GELDIALDIA',resume:'Jarraitu',quit:'Menura irten',again:'Errebantxa',ask_again:'Errebantxa eskatu',again_sent:'Errebantxa eskatuta…',next:'Hurrengoa',menu:'Menua',
  lv0:'Hasiberria',lv1:'Zalea',lv2:'Profesionala',lv3:'Txapeldun',to:n=>n+' arte',to_s:'ARTE',beaten:'★ GAINDITUA',nextc:'HURRENGOA',
  play:'HASI!',pt_you:'TANTOA!',pt_rival:'ARERIOAREN TANTOA',pt_friend:'LAGUNAREN TANTOA',pt_j:n=>'J'+n+'ren tantoa!',fault:'FALTA',strong:'INDARTSUA!',drop:'LEUNA',perfect:'BIKAINA!',
- r_chapa:'Beheko banda gorria jo du (txapa)',r_out:'Goiko banda gorria jo du: kanpora',r_ceil:'Sabaia jo du: kanpora',r_floor:'Frontisa jo aurretik lurra jo du',r_fault2:'Sakeko bigarren falta',
+ r_chapa:'Beheko banda gorria jo du (txapa)',r_out:'Goiko banda gorria jo du: kanpora',r_ceil:'Sabaia jo du: kanpora',r_side:'Alboko paretaren goiko banda jo du: kanpora',r_floor:'Frontisa jo aurretik lurra jo du',r_fault2:'Sakeko bigarren falta',
  r_serve:'Sakeak sake-lerroa pasatu ondoren bota behar du',r_short:'Pilota laburra: lerro laburraren aurretik bota du',r_double:'Bote bikoitza',
  h_serve:'MANTENDU GOLPE-TEKLA ETA ASKATU SAKATZEKO',h_2p:s=>'J1 GORRIA: WASD + F   ·   J2 URDINA: GEZIAK + ENTER   ·   '+(s===0?'J1EK SAKATZEN DU':'J2K SAKATZEN DU')+' (MANTENDU ETA ASKATU)',
  you:'Zu',you_up:'ZU',p1:'1. jokalaria',p2:'2. jokalaria',friend:'Laguna',
@@ -428,8 +428,8 @@ function stepBall(b,dt){
   if(b.y-R<TIN+.06)EV.push('chapa');else if(b.y+R>UP)EV.push('out');else EV.push('wall'); // tocar cualquiera de las dos bandas rojas = falta
   b.vz=-b.vz*.88;b.vx*=.98;b.vy*=.97;if(b.drop){b.vz*=.45;b.vx*=.5}
  }
- if(b.x>HW-R&&b.vx>0){b.x=HW-R;b.vx*=-.82;EV.push('side')}
- else if(b.x<-HW+R&&b.vx<0){b.x=-HW+R;b.vx*=-.82;EV.push('side')}
+ if(b.x>HW-R&&b.vx>0){b.x=HW-R;b.vx*=-.82;EV.push(b.y+R>UP?'sideout':'side')}
+ else if(b.x<-HW+R&&b.vx<0){b.x=-HW+R;b.vx*=-.82;EV.push(b.y+R>UP?'sideout':'side')} // la banda de arriba de las paredes laterales también es falta
  if(b.z>L-.3&&b.vz>0){b.z=L-.3;b.vz*=-.55;EV.push('back')}
  if(b.y<R&&b.vy<0){
   const imp=-b.vy;b.y=R;b.vy=imp*.74;b.vx*=.94;b.vz*=.94;
@@ -443,7 +443,7 @@ function predict(b){
  const s={x:b.x,y:b.y,z:b.z,vx:b.vx,vy:b.vy,vz:b.vz,drop:b.drop};let live=b.phase==='live',bn=b.bounces,t=0;
  for(let k=0;k<260;k++){
   const ev=stepBall(s,1/60);t+=1/60;
-  for(const e of ev){if(e==='wall')live=true;else if(e==='chapa'||e==='out'||e==='ceil')return null;
+  for(const e of ev){if(e==='wall')live=true;else if(e==='chapa'||e==='out'||e==='ceil'||e==='sideout')return null;
    else if((e==='floor'||e==='dead')&&live){bn++;if(e==='dead')bn=2}}
   if(live&&bn>=2)break;
   if(live&&s.y<1.4&&s.vy<0&&bn<=1&&t>.05)return{x:s.x,z:s.z,t,y:s.y};
@@ -494,7 +494,7 @@ function award(w,reason){
  if(w===0&&GM.vs!=='2p')buzz([40,40,40]);else if(w===1&&GM.vs==='cpu')buzz(70);
  if(GM.vs==='net-host'){say.noNet=1;say(w===0?'pt_you':'pt_friend',false,reason);say.noNet=0;NET.send({k:'say',key:w===1?'pt_you':'pt_friend',small:false,sub:reason})}
  else say(w===0||GM.vs==='2p'?(GM.vs==='2p'?'pt_j':'pt_you'):'pt_rival',false,reason,w+1);
- Sfx.point();updateHUD();
+ Sfx.point();if(w===0||GM.vs==='2p')Sfx.celebrate();updateHUD();
 }
 function say(key,small,sub,a){
  if(NET.role==='host'&&!say.noNet)NET.send({k:'say',key,small,sub,a});
@@ -508,6 +508,7 @@ function handleEvents(){
   const pan=b.x/HW,v=clamp(Math.hypot(b.vx,b.vy,b.vz)/18,.3,1);
   if(e==='wall'){Sfx.wall(v,pan);GM.wflash.push({x:b.x,y:b.y,t:0,a:v});if(v>.7)for(let k=0;k<5;k++)GM.parts.push({x:b.x,y:b.y,z:.2,vx:rnd(-2,2),vy:rnd(-1,2),vz:rnd(.5,3),life:.4,c:'#d9d6cc'});GM.marks.push({x:b.x,y:b.y,t0:GM.t});if(GM.marks.length>26)GM.marks.shift();if(b.phase==='toFront'){b.phase='live';b.bounces=0}GM.rings.push({x:b.x,y:b.y,z:0,t:0,col:'#fff',wall:1})}
   else if(e==='chapa'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase==='toFront')award(1-b.last,'r_chapa');return}
+  else if(e==='sideout'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase!=='dead')award(1-b.last,'r_side');return}
   else if(e==='ceil'){Sfx.chapa();if(b.phase==='toFront')award(1-b.last,'r_ceil');return}
   else if(e==='out'){Sfx.chapa();GM.wflash.push({x:b.x,y:b.y,t:0,a:1});if(b.phase==='toFront')award(1-b.last,'r_out');return}
   else if(e==='side')Sfx.side(v,pan);
@@ -881,7 +882,7 @@ function netMsg(m){
   else if(m.n==='floor'){for(let k=0;k<4;k++)GM.parts.push({x:bx,y:.1,z:bz,vx:rnd(-1,1),vy:rnd(.5,1.8),vz:rnd(-1,1),life:.4,c:'#d8d0b8'})}
  }
  else if(m.k==='say')say(m.key,m.small,m.sub,m.a);
- else if(m.k==='pt'){GM.flash=.3;GM.flashCol=m.w===1?'60,110,255':'255,60,50';GM.punch=1;GM.shake=.8;if(m.w===1)GM.cheerT=GM.t;else GM.groanT=GM.t;buzz(m.w===1?[40,40,40]:70);const pe=$('pt'+m.w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop')}
+ else if(m.k==='pt'){GM.flash=.3;GM.flashCol=m.w===1?'60,110,255':'255,60,50';GM.punch=1;GM.shake=.8;if(m.w===1){GM.cheerT=GM.t;Sfx.celebrate()}else GM.groanT=GM.t;buzz(m.w===1?[40,40,40]:70);const pe=$('pt'+m.w);pe.classList.remove('pop');void pe.offsetWidth;pe.classList.add('pop')}
  else if(m.k==='end'){
   GM.mode='end';GM.score=m.sc;updateHUD();const w=m.w===1;$('sub').classList.add('hidden');
   $('endT').textContent=w?t('e_youwin'):t('e_friendwins');$('endS').textContent=m.sc[0]+' — '+m.sc[1];$('endD').textContent=w?t('d_friendlost'):t('d_friendwon');

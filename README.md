@@ -6,7 +6,7 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 
 ## Características
 
-- Trinquete con perspectiva: frontis, chapa, galería con rejillas y grada con público que salta cuando marcas y se lamenta cuando marca el rival, focos y líneas de cancha.
+- Trinquete con perspectiva: frontis, chapa, galería con rejillas y grada con público que salta cuando marcas y se lamenta cuando marca el rival, y suena una celebración cuando marcas, focos y líneas de cancha.
 - **Campeonato** con cuatro rivales de dificultad creciente (Mikel ★, Amaia ★★, Iñaki ★★★ y Txapeldun ★★★★): el primero falla y se coloca mal a menudo, el último apenas falla y reacciona al instante. El progreso se guarda en el navegador.
 - **Partido rápido** contra cualquier rival y **dos jugadores** en el mismo teclado (solo en ordenador; en el móvil el botón aparece en gris, usa el modo online).
 - **Online con un amigo**, cada uno en su móvil u ordenador, con un código de 4 letras o un enlace.
@@ -31,7 +31,7 @@ Los dos pelotaris golpean la pelota contra el frontis por turnos.
 **Pierdes el tanto si:**
 
 - la pelota bota antes de tocar el frontis;
-- toca la parte gris/roja de abajo (chapa) cualquier parte de la franja de arriba, blanca, roja o gris, o el techo (fuera);
+- toca la parte gris/roja de abajo (chapa) cualquier parte de la franja de arriba, blanca, roja o gris, también en las paredes laterales, o el techo (fuera);
 - bota antes de la línea corta;
 - no la devuelves antes del segundo bote.
 
