@@ -563,7 +563,7 @@ const D={es:{
  play:'¡A JUGAR!',pt_you:'¡PUNTO!',pt_rival:'PUNTO RIVAL',pt_friend:'PUNTO DEL AMIGO',pt_j:n=>'¡Punto J'+n+'!',fault:'FALTA',strong:'¡FUERTE!',drop:'DEJADA',perfect:'¡PERFECTO!',
  r_chapa:'Toca la banda roja de abajo (chapa)',r_out:'Toca la banda roja de arriba: fuera',r_ceil:'Toca el techo: fuera',r_side:'Toca la banda roja de la pared lateral: fuera',r_floor:'Bota antes de tocar el frontis',r_fault2:'Segunda falta de saque',
  r_serve:'El saque debe botar pasada la línea de saque',r_short:'Pelota corta: bota antes de la línea corta',r_double:'Doble bote',
- h_serve:'MANTÉN LA TECLA DE GOLPEAR Y SUÉLTALA PARA SACAR',h_2p:s=>'J1 ROJO: WASD + F   ·   J2 AZUL: FLECHAS + ENTER   ·   '+(s===0?'SACA J1':'SACA J2')+' (MANTÉN Y SUELTA)',
+ h_serve:'MANTÉN LA TECLA DE GOLPEAR Y SUÉLTALA PARA SACAR',h_2p:s=>'J1 ROJO: WASD + F   ·   J2 AZUL: FLECHAS + 0   ·   '+(s===0?'SACA J1':'SACA J2')+' (MANTÉN Y SUELTA)',
  you:'Tú',you_up:'TÚ',p1:'Jugador 1',p2:'Jugador 2',friend:'Amigo',
  e_win:'VICTORIA',e_lose:'DERROTA',e_champ:'¡TXAPELDUN!',e_youwin:'¡GANAS!',e_friendwins:'GANA TU AMIGO',e_pwin:n=>'GANA J'+n,
  d_friendlost:'Has ganado a tu amigo.',d_friendwon:'Tu amigo se lleva el partido.',d_2p:'Buen partido. ¿Revancha?',
@@ -582,7 +582,7 @@ const D={es:{
  <p><b>Parejas:</b> en «Partido rápido» elige «Parejas» para jugar con Ane contra dos rivales. Tu compañera coge las pelotas que botan cerca del frontis; tú, las de atrás.</p>
  <p><b>Entrenar y reto diario:</b> en «Entrenar» juegas solo contra el frontis para hacer la racha más larga. Cada día hay un reto nuevo en el menú: supéralo para alargar tu racha de días.</p>
  <p><b>Online:</b> pulsa «Online con un amigo». Uno crea la partida y le manda el código (o el enlace) al otro. Quien crea la partida es el rojo; quien entra es el azul. Los controles son los de un solo jugador.</p>
- <p><b>Dos jugadores (teclado):</b> J1 rojo = WASD + F · J2 azul = flechas + Enter (mantén y suelta, igual que J1).</p>
+ <p><b>Dos jugadores (teclado):</b> J1 rojo = WASD + F · J2 azul = flechas + 0 (mantén y suelta para golpear).</p>
  <p><b>Instalar:</b> en el menú del navegador elige «Añadir a la pantalla de inicio» o «Instalar aplicación» y se abrirá a pantalla completa.</p>`
 },eu:{
  m_train:'Entrenatu',m_stats:'Lorpenak',m_set:'Ezarpenak',on:'Bai',off:'Ez',
@@ -621,7 +621,7 @@ const D={es:{
  play:'HASI!',pt_you:'TANTOA!',pt_rival:'ARERIOAREN TANTOA',pt_friend:'LAGUNAREN TANTOA',pt_j:n=>'J'+n+'ren tantoa!',fault:'FALTA',strong:'INDARTSUA!',drop:'LEUNA',perfect:'BIKAINA!',
  r_chapa:'Beheko banda gorria jo du (txapa)',r_out:'Goiko banda gorria jo du: kanpora',r_ceil:'Sabaia jo du: kanpora',r_side:'Alboko paretaren goiko banda jo du: kanpora',r_floor:'Frontisa jo aurretik lurra jo du',r_fault2:'Sakeko bigarren falta',
  r_serve:'Sakeak sake-lerroa pasatu ondoren bota behar du',r_short:'Pilota laburra: lerro laburraren aurretik bota du',r_double:'Bote bikoitza',
- h_serve:'MANTENDU GOLPE-TEKLA ETA ASKATU SAKATZEKO',h_2p:s=>'J1 GORRIA: WASD + F   ·   J2 URDINA: GEZIAK + ENTER   ·   '+(s===0?'J1EK SAKATZEN DU':'J2K SAKATZEN DU')+' (MANTENDU ETA ASKATU)',
+ h_serve:'MANTENDU GOLPE-TEKLA ETA ASKATU SAKATZEKO',h_2p:s=>'J1 GORRIA: WASD + F   ·   J2 URDINA: GEZIAK + 0   ·   '+(s===0?'J1EK SAKATZEN DU':'J2K SAKATZEN DU')+' (MANTENDU ETA ASKATU)',
  you:'Zu',you_up:'ZU',p1:'1. jokalaria',p2:'2. jokalaria',friend:'Laguna',
  e_win:'GARAIPENA',e_lose:'GALERA',e_champ:'TXAPELDUN!',e_youwin:'IRABAZI DUZU!',e_friendwins:'ZURE LAGUNAK IRABAZI DU',e_pwin:n=>'J'+n+'EK IRABAZI DU',
  d_friendlost:'Zure lagunari irabazi diozu.',d_friendwon:'Zure lagunak irabazi du partida.',d_2p:'Partida ona. Errebantxa?',
@@ -640,7 +640,7 @@ const D={es:{
  <p><b>Bikoteka:</b> «Partida azkarra»n aukeratu «Bikoteka» Anerekin bi arerioren kontra jokatzeko. Zure lagunak frontisetik gertu botatzen diren pilotak hartzen ditu; zuk, atzekoak.</p>
  <p><b>Entrenatu eta eguneko erronka:</b> «Entrenatu»n bakarrik jokatzen duzu frontisaren kontra boladarik luzeena egiteko. Egunero erronka berri bat dago menuan: gainditu zure egun-bolada luzatzeko.</p>
  <p><b>Online:</b> sakatu «Online lagun batekin». Batek partida sortzen du eta kodea (edo esteka) bidaltzen dio besteari. Partida sortzen duena gorria da; sartzen dena, urdina. Kontrolak jokalari bakarrekoak dira.</p>
- <p><b>Bi jokalari (teklatua):</b> J1 gorria = WASD + F · J2 urdina = geziak + Enter (mantendu eta askatu, J1ek bezala).</p>
+ <p><b>Bi jokalari (teklatua):</b> J1 gorria = WASD + F · J2 urdina = geziak + 0 (mantendu eta askatu jotzeko).</p>
  <p><b>Instalatu:</b> nabigatzailearen menuan aukeratu «Hasierako pantailara gehitu» edo «Aplikazioa instalatu»; pantaila osoan irekiko da.</p>`
 }};
 let LANG=S.lang||((navigator.language||'es').toLowerCase().startsWith('eu')?'eu':'es');
@@ -833,6 +833,7 @@ function serveBall(s){
  p.swing=.28;p.cool=.4;GM.mode='rally';$('sub').classList.add('hidden');
 }
 function startMatch(opts){
+ try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch(e){}
  initAudio();
  GM.vs=opts.vs;GM.camp=!!opts.camp;GM.rivalIdx=opts.idx||0;GM.diff=opts.camp?1:(opts.diff!=null?opts.diff:S.diff);GM.rival=mkRival(GM.rivalIdx,GM.diff);
  GM.st={hits:[0,0],strong:[0,0],drop:[0,0],best:0};GM.marks.length=0;GM.cheerT=-9;GM.groanT=-9;wakeOn();GM.target=opts.vs==='cpu'?GM.rival.target:opts.vs==='train'?Infinity:8;GM.trNew=false;
@@ -1475,20 +1476,25 @@ $('bDaily').onclick=()=>{initAudio();openDaily()};
 $('bDPlay').onclick=()=>{const c=dailyCh();
  GM.last=c.k==='train'?{vs:'train'}:c.k==='win'?{vs:'cpu',idx:c.r,diff:c.d}:c.k==='clean'?{vs:'cpu',idx:c.r,diff:1}:{vs:'cpu',idx:1,diff:1};startMatch(GM.last)};
 /* ===== 15. EVENTOS ===== */
-const HITK={Space:0,KeyF:0,KeyJ:0,Enter:1,NumpadEnter:1,Numpad0:1,Period:1};
+const HITK={Space:0,KeyF:0,KeyJ:0,Enter:1,NumpadEnter:1,Numpad0:1,Digit0:1};
+/* 2 jugadores: J1 golpea con F y J2 con 0 (numérico o fila de números); el Espacio no hace nada */
+const HIT2P={KeyF:0,Numpad0:1,Digit0:1};
+function hitIdx(code){if(GM.vs==='2p')return code in HIT2P?HIT2P[code]:-1;if(code==='Digit0')return -1;return code in HITK?0:-1}
 addEventListener('pointerdown',()=>{if(GM.mode==='replay')endReplay()});
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;if(GM.mode==='replay'){endReplay();e.preventDefault();return}
 
- if(e.code in HITK&&!e.repeat){
-  let i=HITK[e.code];if(GM.vs!=='2p'||e.code==='Space')i=0;
+ const hi=hitIdx(e.code);
+ if(hi>=0&&!e.repeat){
+  const i=hi;
   if(GM.vs!=='2p'&&(e.code==='Enter'||e.code==='NumpadEnter')&&GM.mode==='menu')return;
   pressHit(i);
+  if(GM.pl.length&&GM.mode!=='menu'&&GM.mode!=='pause'&&GM.mode!=='end')e.preventDefault(); // en partido, Enter no debe pulsar el botón que tenga el foco
  }
  if(e.code==='Escape'||e.code==='KeyP'){pause(GM.mode!=='pause')}
  K[e.code]=true;
  if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();
 });
-addEventListener('keyup',e=>{K[e.code]=false;if(e.code in HITK){let i=HITK[e.code];if(GM.vs!=='2p'||e.code==='Space')i=0;releaseHit(i)}});
+addEventListener('keyup',e=>{K[e.code]=false;const i=hitIdx(e.code);if(i>=0)releaseHit(i)});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;IN[0].down=IN[1].down=false;pause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);else if(GM.pl.length&&GM.mode!=='menu')wakeOn()});
 addEventListener('resize',resize);addEventListener('orientationchange',resize);
