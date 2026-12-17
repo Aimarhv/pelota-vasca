@@ -1407,6 +1407,7 @@ $('bTrain').onclick=()=>{initAudio();GM.last={vs:'train'};startMatch(GM.last);if
 applyCtl();checkAch();
 /* ===== COMPARTIR RESULTADO ===== */
 const SITE='https://aimarhv.github.io/pelota-vasca/';
+let DLNS=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{})}catch(e){} // visor de artefactos de Claude: guardado de archivos
 function shareCard(){
  const W=1080,c=document.createElement('canvas');c.width=W;c.height=W;const g=c.getContext('2d');
  const fit=(txt,font,size,max)=>{let s=size;do{g.font=font.replace('#',s);s-=2}while(g.measureText(txt).width>max&&s>12)};
@@ -1438,6 +1439,7 @@ async function shareResult(){
  const c=shareCard(),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;
  const f=new File([blob],'pelota-vasca.png',{type:'image/png'}),text=t('sh_text',$('endT').textContent,$('endS').textContent)+' '+SITE;
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text,title:t('ttl')});return}}catch(e){if(e&&e.name==='AbortError')return}
+ if(DLNS){try{await DLNS.save({filename:'pelota-vasca.png',data:blob});toast(t('sh_saved'))}catch(e){}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pelota-vasca.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t('sh_saved'));
 }
 $('bShare').onclick=()=>{initAudio();shareResult()};
