@@ -288,7 +288,7 @@ body:not(.ingame) #hud,body:not(.ingame) #ctl{visibility:hidden}
   </div>
   <div class="sgrp">
   <h4 data-t="set_game">Juego</h4>
-  <div class="srow"><span data-t="set_lang">Idioma</span><div class="seg" data-k="lang"><button data-v="es">ES</button><button data-v="eu">EUS</button></div></div>
+  <div class="srow"><span data-t="set_lang">Idioma</span><div class="seg" data-k="lang"><button data-v="es">ES</button><button data-v="eu">EUS</button><button data-v="en">ENG</button></div></div>
   <div class="srow"><span data-t="set_rpl">Repeticiones</span><div class="seg" data-k="replay"><button data-v="1" data-t="on">Sí</button><button data-v="0" data-t="off">No</button></div></div>
   <div class="srow"><span data-t="set_fx">Gráficos</span><div class="seg" data-k="lowfx"><button data-v="0" data-t="fx_hi">Alta</button><button data-v="1" data-t="fx_lo">Ahorro</button></div></div>
   </div>
@@ -527,7 +527,7 @@ function buildBG(){
  for(const xx of[-HW+.12,-2.6,2.6,HW-.12])poly(c,[P(xx-.05,0,0),P(xx+.05,0,0),P(xx+.05,0,ZF),P(xx-.05,0,ZF)],'rgba(240,240,232,.8)');
  g=c.createRadialGradient(w/2,h*.5,Math.min(w,h)*.35,w/2,h*.5,Math.max(w,h)*.8);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=g;c.fillRect(0,0,w,h);
 }
-/* ===== 2b. IDIOMAS (castellano / euskera) ===== */
+/* ===== 2b. IDIOMAS (castellano / euskera / inglés) ===== */
 const D={es:{
  m_train:'Entrenar',m_stats:'Logros',m_set:'Ajustes',on:'Sí',off:'No',
  set_t:'AJUSTES',set_snd:'Sonido',set_mus:'Música',set_sfx:'Efectos',set_vib:'Vibración',set_game:'Juego',set_lang:'Idioma',set_rpl:'Repeticiones',
@@ -644,8 +644,67 @@ const D={es:{
  <p><b>Online:</b> sakatu «Online lagun batekin». Batek partida sortzen du eta kodea (edo esteka) bidaltzen dio besteari. Partida sortzen duena gorria da; sartzen dena, urdina. Kontrolak jokalari bakarrekoak dira.</p>
  <p><b>Bi jokalari (teklatua):</b> J1 gorria = WASD + F · J2 urdina = geziak + 0 (mantendu eta askatu jotzeko).</p>
  <p><b>Instalatu:</b> nabigatzailearen menuan aukeratu «Hasierako pantailara gehitu» edo «Aplikazioa instalatu»; pantaila osoan irekiko da.</p>`
-}};
-let LANG=S.lang||((navigator.language||'es').toLowerCase().startsWith('eu')?'eu':'es');
+},en:{
+ m_train:'Training',m_stats:'Achievements',m_set:'Settings',on:'On',off:'Off',
+ set_t:'SETTINGS',set_snd:'Sound',set_mus:'Music',set_sfx:'Effects',set_vib:'Vibration',set_game:'Game',set_lang:'Language',set_rpl:'Replays',
+ set_fx:'Graphics',fx_hi:'High',fx_lo:'Saver',set_ctl:'Touch controls',set_hand:'Hand',h_r:'Right',h_l:'Left',set_size:'Size',sz0:'S',sz1:'M',sz2:'L',
+ set_me:'Your pelotari',set_name:'Name',set_col:'Colour',name_ph:'YOU',
+ sta_t:'ACHIEVEMENTS',sta_sum:'Stats',sta_ach:(a,b)=>'Achievements '+a+' / '+b,sta_played:'Matches',sta_won:'Won',sta_lost:'Lost',sta_pct:'% wins',
+ sta_pts:'Points',sta_hits:'Hits',sta_strong:'Power shots',sta_drops:'Drop shots',sta_rally:'Longest rally',sta_train:'Best streak',sta_online:'Online',sta_champ:'Championships',
+ ach_new:n=>'🏅 Achievement unlocked: '+n,ach_many:n=>'🏅 '+n+' achievements unlocked',
+ a_win1:'First win',ad_win1:'Win a match',a_win10:'Winner',ad_win10:'Win 10 matches',a_champ:'Txapeldun',ad_champ:'Win the championship',
+ a_perfect:'Unbeatable',ad_perfect:'Win a match without losing a point',a_legend:'Legend',ad_legend:n=>'Beat '+n+' on hard',
+ a_rally20:'Iron wall',ad_rally20:'A 20-hit rally',a_strong50:'Cannon',ad_strong50:'50 power shots',a_drop25:'Soft hands',ad_drop25:'25 drop shots',
+ a_train30:'Trained',ad_train30:'A streak of 30 in training',a_played25:'Veteran',ad_played25:'Play 25 matches',a_online:'With friends',ad_online:'Play an online match',
+ a_hits1000:'Tireless',ad_hits1000:'Hit the ball 1000 times',a_pairs:'Teamwork',ad_pairs:'Win a doubles match',a_daily7:'Consistent',ad_daily7:'7 daily challenges in a row',
+ m_single:'Singles',m_pairs:'👥 Doubles',
+ tr_name:'STREAK',tr_best:'BEST',tr_go:'TRAINING!',tr_streak:n=>n+' IN A ROW!',tr_new:'NEW RECORD!',tr_end:n=>'Streak of '+n+' hits',tr_hint:'Hit the front wall without missing. Every good hit adds to your streak.',
+ share:'📤 Share',sh_text:(a,b)=>'Basque pelota: '+a+' '+b+'. Can you beat me?',sh_saved:'Image saved',sh_t:'RESULT',
+ k_n:['love','one','two','three','four','five','six','seven','eight','nine','ten'],k_call:(a,b,w)=>a.charAt(0).toUpperCase()+a.slice(1)+'–'+b+(w||'')+'!',k_for:n=>' to '+n,k_foryou:' to you',k_forus:' to you two',k_tie:a=>a.charAt(0).toUpperCase()+a.slice(1)+' all!',k_kant:'THE KANTARI',
+ k_mp:'Match point!',k_r:['What a rally!','They won\'t give up!','Incredible rally!','The crowd is on its feet!'],
+ d_today:'Today\'s challenge',d_t:'DAILY CHALLENGE',d_play:'Play',d_done:'✓ Done',d_pend:'Pending',d_streak:n=>'🔥 '+n+(n===1?' day in a row':' days in a row'),d_best:n=>'Best streak: '+n,
+ d_next:(h,m)=>'New challenge in '+h+' h '+m+' min',d_ok:n=>'📅 Daily challenge done! 🔥 '+n,dif:['easy','normal','hard'],
+ dc_win:(r,d)=>'Beat '+r+' on '+d,dc_clean:(r,m)=>'Beat '+r+' losing '+m+(m===1?' point':' points')+' at most',dc_strong:n=>'Win a match with '+n+' or more power shots',
+ dc_drop:n=>'Win a match with '+n+' or more drop shots',dc_rally:n=>'Get a rally of '+n+' hits',dc_train:n=>'Get a streak of '+n+' in training',
+ cut:'SLICE!',rpl:'REPLAY',m_inst_s:'Install',tut_see:'Show tutorial',m_cont:'Continue championship',on_retry:'Retry',on_share:'Share link',n_lag:'Unstable connection…',n_invite:c=>'Play Basque pelota with me! Code: '+c,
+ tut0_t:'MOVE',tut0_d:'Use WASD or the arrow keys. On mobile, use the joystick on the left. When the ball comes towards you, a circle on the floor shows where it will bounce: get close to it.',
+ tut1_t:'HIT',tut1_d:'Hold ESKU (Space / F) and release it to hit: the longer you hold, the harder you hit. You serve the same way. Down and to one side when you release: a slice!',
+ tut2_t:'THE FRONT WALL',tut2_d:'The ball must hit the green area. It\'s a fault if it touches the top red band (also on the side walls), the ceiling or the bottom tin.',tut_skip:'Skip',
+ rpl_s:'tap to skip',
+ ttl:'PELOTA VASCA',ttl_s:'ESKU PILOTA · TRINQUETE',ttl_f:'PELOTA VASCA  ·  ESKU PILOTA',
+ m_camp:'Championship',m_quick:'Quick match',m_2p:'Two players',m_nk:'computer only',m_online:'Online with a friend',m_how:'How to play',m_install:'Install as app',
+ back:'← Back',camp_t:'CHAMPIONSHIP',camp_s:'Beat the four pelotaris to become txapeldun (champion).',quick_t:'QUICK MATCH',quick_s:'Choose difficulty and opponent.',
+ diff0:'Easy',diff1:'Normal',diff2:'Hard',on_t:'ONLINE',
+ on_msg:'Play against a friend, each on your own phone or computer. One creates the match and the other joins with the code.',on_host:'Create match',on_copy:'Copy link',on_ph:'CODE',on_join:'Join',
+ pause_t:'PAUSED',resume:'Resume',quit:'Back to menu',again:'Rematch',ask_again:'Ask for rematch',again_sent:'Rematch requested…',next:'Next',menu:'Menu',
+ lv0:'Rookie',lv1:'Amateur',lv2:'Pro',lv3:'Champion',to:n=>'to '+n,to_s:'TO',beaten:'★ BEATEN',nextc:'NEXT',
+ play:'PLAY!',pt_you:'POINT!',pt_rival:'RIVAL\'S POINT',pt_friend:'FRIEND\'S POINT',pt_j:n=>'Point P'+n+'!',fault:'FAULT',strong:'POWER!',drop:'DROP SHOT',perfect:'PERFECT!',
+ r_chapa:'Hit the bottom red band (tin)',r_out:'Hit the top red band: out',r_ceil:'Hit the ceiling: out',r_side:'Hit the red band on the side wall: out',r_floor:'Bounced before reaching the front wall',r_fault2:'Second service fault',
+ r_serve:'The serve must bounce past the service line',r_short:'Short ball: bounced before the short line',r_double:'Double bounce',
+ h_serve:'HOLD THE HIT KEY AND RELEASE IT TO SERVE',h_2p:s=>'P1 RED: WASD + F   ·   P2 BLUE: ARROWS + 0   ·   '+(s===0?'P1 SERVES':'P2 SERVES')+' (HOLD AND RELEASE)',
+ you:'You',you_up:'YOU',p1:'Player 1',p2:'Player 2',friend:'Friend',
+ e_win:'VICTORY',e_lose:'DEFEAT',e_champ:'TXAPELDUN!',e_youwin:'YOU WIN!',e_friendwins:'YOUR FRIEND WINS',e_pwin:n=>'P'+n+' WINS',
+ d_friendlost:'You beat your friend.',d_friendwon:'Your friend takes the match.',d_2p:'Good match. Rematch?',
+ d_camp:(a,b)=>'You beat '+a+'. Next up: '+b+'.',d_champ:'You won the championship. You are the champion of the court.',d_beat:a=>'You beat '+a+'.',
+ d_lost:(a,l)=>a+' ('+l+') takes the match. Try placing the ball far from them.',
+ st_hits:'Hits',st_strong:'Power',st_drop:'Drops',st_long:'Longest rally',st_strokes:'hits',st_rec:'Your record',
+ n_creating:'Creating the room…',n_connecting:'Connecting…',n_show:'Give this code to your friend (or send them the link). Waiting…',n_connected:'Connected. Waiting for the match to start…',
+ n_gone:'Your friend disconnected.',n_closed:'Connection closed.',n_inuse:'That code is already in use. Try again.',n_nogame:'There is no match with that code.',n_err:x=>'Connection error ('+x+').',
+ n_timeout:'No answer. Check the code or your connection.',n_noload:'The connection service could not be loaded. This feature needs internet and a normal web page (for example, GitHub Pages).',
+ n_code4:'The code has 4 letters.',n_copied:'Link copied. Send it to your friend.',n_joining:c=>'Joining match '+c+'…',
+ how_html:`<h3>How to play</h3>
+ <p><b>The court:</b> in the trinquete, two pelotaris take turns hitting the ball against the front wall with their bare hand. After your hit, the ball must touch the front wall <i>between the two red bands</i> (the bottom one is the tin) before touching the floor.</p>
+ <p><b>You lose the point if:</b> the ball touches the floor before the front wall, touches the bottom red band (tin) or the top one (out), the top red band on the side walls or the ceiling, lands before the short line (the one closest to the front wall), or <i>you don't return it before the second bounce</i>. You can hit it on the volley or after one bounce.</p>
+ <p><b>Serve:</b> the ball must bounce past the second white line. Two faults give the point to your opponent.</p>
+ <p><b>Controls:</b> move with WASD or the arrow keys (on mobile, the joystick). <b>Hold the hit button</b> (Space / F / ESKU button) and <b>release it</b> when the ball reaches your hand. The bar above your head shows the power: <b>green = soft</b> (drop shot: the ball dies close to the front wall, so your opponent has to run), <b>yellow = normal</b>, <b>red = power</b> (fast and deep, but less accurate). The direction you hold decides the shot: left or right to angle it, <b>up</b> for a lob, <b>down</b> for a low shot. <b>Down and to one side</b> together makes a <b>slice</b>: the ball curves out and hugs the side wall.</p>
+ <p><b>Doubles:</b> in «Quick match» choose «Doubles» to play with Ane against two opponents. Your partner takes the balls that bounce near the front wall; you take the ones at the back.</p>
+ <p><b>Training and daily challenge:</b> in «Training» you play alone against the front wall to build the longest streak. There is a new challenge in the menu every day: complete it to extend your daily streak.</p>
+ <p><b>Online:</b> press «Online with a friend». One player creates the match and sends the code (or the link) to the other. Whoever creates the match is red; whoever joins is blue. The controls are the single-player ones.</p>
+ <p><b>Two players (keyboard):</b> P1 red = WASD + F · P2 blue = arrows + 0 (hold and release to hit).</p>
+ <p><b>Install:</b> in your browser menu choose «Add to Home screen» or «Install app» and it will open full screen.</p>`
+}
+};
+let LANG=S.lang||(n=>n.startsWith('eu')?'eu':n.startsWith('es')||n.startsWith('ca')||n.startsWith('gl')?'es':'en')((navigator.language||'es').toLowerCase()); // euskera, castellano o inglés según el navegador
 function t(k,...a){const v=(D[LANG]&&D[LANG][k]!==undefined)?D[LANG][k]:D.es[k];return typeof v==='function'?v(...a):(v===undefined?k:v)}
 function updDaily(){try{$('dlyTxt').textContent=dailyText();const d=dailyDone();$('bDaily').classList.toggle('done',d);$('dlyState').textContent=d?'✓':'▸'}catch(e){}}
 function campLabel(){updDaily();const b=$('bCamp');if(S.camp>0&&S.camp<4){b.dataset.t='m_cont';b.innerHTML=t('m_cont')+'<small class="cs">'+'vs '+RIVALS[S.camp].n+'</small>'}else{b.dataset.t='m_camp';b.textContent=t('m_camp')}}
@@ -653,8 +712,9 @@ function applyLang(){
  document.documentElement.lang=LANG;document.title=t('ttl');
  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t)});
  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
- campLabel();$('bLang').textContent=LANG==='es'?'EUS':'ES';
+ campLabel();$('bLang').textContent=LNEXT[LANG]==='eu'?'EUS':LNEXT[LANG]==='en'?'ENG':'ES';
 }
+const LNEXT={es:'eu',eu:'en',en:'es'}; // el botón de idioma pasa ES → EUS → ENG
 function setLang(l){
  LANG=l;S.lang=l;save();applyLang();try{buildBG()}catch(e){}
  if(!$('camp').classList.contains('hidden'))buildCamp();
@@ -1374,7 +1434,7 @@ document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showScreen('me
 $('bpause').onclick=()=>pause(GM.mode!=='pause');
 document.querySelectorAll('.tsnd').forEach(b=>b.onclick=()=>{initAudio();setSfx(!S.sfx)});
 document.querySelectorAll('.tmus').forEach(b=>b.onclick=()=>{initAudio();setMus(!S.mus)});
-$('bLang').onclick=()=>setLang(LANG==='es'?'eu':'es');
+$('bLang').onclick=()=>setLang(LNEXT[LANG]);
 function setPairs(on){S.pairs=on;save();document.querySelectorAll('#modeRow .btn').forEach(b=>b.classList.toggle('on',(b.dataset.m==='1')===on))}
 document.querySelectorAll('#modeRow .btn').forEach(b=>b.onclick=()=>setPairs(b.dataset.m==='1'));
 function setDiff(d){S.diff=d;save();document.querySelectorAll('#diffRow .btn').forEach(b=>b.classList.toggle('on',+b.dataset.d===d))}
@@ -1454,7 +1514,7 @@ function shareCard(){
  const ach=$('endAch');if(!ach.classList.contains('hidden')&&ach.innerText.trim()){g.fillStyle='#ffd77a';const l=ach.innerText.split('\n')[0];fit(l,'700 #px Oswald,sans-serif',30,W-140);g.fillText(l,W/2,640+lines.length*50+10)}
  // pie
  g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,W-110,W,110);g.fillStyle='#fffaf0';g.font='700 40px Oswald,sans-serif';g.fillText(t('ttl'),W/2,W-72);
- g.font='400 26px Oswald,sans-serif';g.fillStyle='#e8dfc6';g.fillText(SITE.replace('https://','')+'  ·  '+new Date().toLocaleDateString(LANG==='eu'?'eu':'es'),W/2,W-32);
+ g.font='400 26px Oswald,sans-serif';g.fillStyle='#e8dfc6';g.fillText(SITE.replace('https://','')+'  ·  '+new Date().toLocaleDateString(LANG),W/2,W-32);
  return c;
 }
 async function shareResult(){
@@ -1469,7 +1529,7 @@ $('bShare').onclick=()=>{initAudio();shareResult()};
 /* ===== RETO DIARIO (pantalla) ===== */
 function openDaily(){
  const c=dailyCh(),d=dailyDone(),st=dailyStreak(),now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);const mins=Math.max(0,Math.round((mid-now)/60000));
- $('dDate').textContent=now.toLocaleDateString(LANG==='eu'?'eu':'es',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+ $('dDate').textContent=now.toLocaleDateString(LANG,{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
  $('dTxt').textContent=dailyText(c);$('dSt').textContent=d?t('d_done'):t('d_pend');$('dSt').classList.toggle('ok',d);
  $('dStreak').innerHTML=t('d_streak',st)+(S.dBest?'<br><small>'+t('d_best',S.dBest)+'</small>':'');$('dNext').textContent=t('d_next',Math.floor(mins/60),mins%60);
  showScreen('daily');
