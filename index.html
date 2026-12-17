@@ -188,6 +188,12 @@ body:not(.ingame) #hud,body:not(.ingame) #ctl{visibility:hidden}
 .qopts{display:flex;flex-direction:column;gap:10px;align-items:center}
 @media (max-height:520px){.qopts{flex-direction:row;gap:16px}.qopts .btn.small{padding:5px 11px;font-size:12px}#quick .card{width:min(19vw,132px);padding:6px 4px}#quick .card b{font-size:18px}#quick.screen{gap:6px}}
 @media (max-height:600px) and (orientation:portrait){#quick .sub{display:none}#quick .card{padding:8px 6px}.qopts{gap:6px}#quick.screen{gap:8px}#quick .plaque{padding:8px 20px!important}}
+
+@media (max-height:520px){#quick.screen{padding:6px 24px}#quick .card{width:min(18vw,128px)}#quick .row{gap:6px}}
+@media (max-height:600px) and (orientation:portrait){.qopts .btn.small{padding:6px 10px;font-size:12px}#quick .card{min-height:0}#quick .card span{font-size:12px}#quick .row{gap:8px}}
+
+#board{flex-shrink:0;width:max-content}.sb .nm{white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#board.pr .nm{white-space:normal;max-width:92px;line-height:1.15;font-size:clamp(10px,2.3vw,13px);letter-spacing:.1em}
 </style>
 </head>
 <body>
@@ -562,9 +568,11 @@ const D={es:{
  n_code4:'El código tiene 4 letras.',n_copied:'Enlace copiado. Mándaselo a tu amigo.',n_joining:c=>'Entrando a la partida '+c+'…',
  how_html:`<h3>Cómo se juega</h3>
  <p><b>El frontón:</b> en el trinquete los dos pelotaris golpean la pelota contra el frontis, por turnos. Tras tu golpe, la pelota debe tocar el frontis <i>entre las dos bandas rojas</i> (la de abajo es la chapa) y antes de tocar el suelo.</p>
- <p><b>Pierdes el tanto si:</b> la pelota toca el suelo antes del frontis, toca la banda roja de abajo (chapa) o la de arriba (fuera), cae antes de la línea corta (la más cercana al frontis) o <i>no llegas a devolverla antes del segundo bote</i>. Puedes golpear al aire (de volea) o tras un bote.</p>
+ <p><b>Pierdes el tanto si:</b> la pelota toca el suelo antes del frontis, toca la banda roja de abajo (chapa) o la de arriba (fuera), la banda roja de arriba de las paredes laterales o el techo, cae antes de la línea corta (la más cercana al frontis) o <i>no llegas a devolverla antes del segundo bote</i>. Puedes golpear al aire (de volea) o tras un bote.</p>
  <p><b>Saque:</b> la pelota debe botar pasada la segunda línea blanca. Dos faltas son un tanto para el rival.</p>
- <p><b>Controles:</b> muévete con WASD o flechas (en móvil, el joystick). <b>Mantén pulsado golpear</b> (Espacio / F / botón ESKU) y <b>suéltalo</b> cuando la pelota llegue a tu mano. La barra sobre tu cabeza marca la fuerza: <b>verde = suave</b> (dejada: la pelota cae pegada al frontis, hay que correr a por ella), <b>amarillo = normal</b>, <b>rojo = fuerte</b> (rápida y profunda, pero menos precisa). Con la dirección pulsada decides el tiro: izquierda o derecha para cruzarla, <b>arriba</b> para un globo, <b>abajo</b> para un tiro raso.</p>
+ <p><b>Controles:</b> muévete con WASD o flechas (en móvil, el joystick). <b>Mantén pulsado golpear</b> (Espacio / F / botón ESKU) y <b>suéltalo</b> cuando la pelota llegue a tu mano. La barra sobre tu cabeza marca la fuerza: <b>verde = suave</b> (dejada: la pelota cae pegada al frontis, hay que correr a por ella), <b>amarillo = normal</b>, <b>rojo = fuerte</b> (rápida y profunda, pero menos precisa). Con la dirección pulsada decides el tiro: izquierda o derecha para cruzarla, <b>arriba</b> para un globo, <b>abajo</b> para un tiro raso. <b>Abajo y a un lado</b> a la vez hace una <b>cortada</b>: la pelota se abre y se queda pegada a la pared.</p>
+ <p><b>Parejas:</b> en «Partido rápido» elige «Parejas» para jugar con Ane contra dos rivales. Tu compañera coge las pelotas que botan cerca del frontis; tú, las de atrás.</p>
+ <p><b>Entrenar y reto diario:</b> en «Entrenar» juegas solo contra el frontis para hacer la racha más larga. Cada día hay un reto nuevo en el menú: supéralo para alargar tu racha de días.</p>
  <p><b>Online:</b> pulsa «Online con un amigo». Uno crea la partida y le manda el código (o el enlace) al otro. Quien crea la partida es el rojo; quien entra es el azul. Los controles son los de un solo jugador.</p>
  <p><b>Dos jugadores (teclado):</b> J1 rojo = WASD + F · J2 azul = flechas + Enter (mantén y suelta, igual que J1).</p>
  <p><b>Instalar:</b> en el menú del navegador elige «Añadir a la pantalla de inicio» o «Instalar aplicación» y se abrirá a pantalla completa.</p>`
@@ -618,9 +626,11 @@ const D={es:{
  n_code4:'Kodeak 4 letra ditu.',n_copied:'Esteka kopiatuta. Bidali zure lagunari.',n_joining:c=>c+' partidara sartzen…',
  how_html:`<h3>Nola jolastu</h3>
  <p><b>Frontoia:</b> trinketean bi pilotariek pilota frontisaren kontra jotzen dute, txandaka. Zure golpearen ondoren, pilotak frontisa jo behar du <i>bi banda gorrien artean</i> (behekoa txapa da) eta lurra jo aurretik.</p>
- <p><b>Tantoa galtzen duzu:</b> pilotak frontisa baino lehen lurra jotzen badu, beheko banda gorria (txapa) edo goikoa (kanpora) jotzen badu, lerro laburraren aurretik erortzen bada (frontisetik gertuena dagoena) edo <i>bigarren botea baino lehen itzultzen ez baduzu</i>. Airean (boleaz) edo bote baten ondoren jo dezakezu.</p>
+ <p><b>Tantoa galtzen duzu:</b> pilotak frontisa baino lehen lurra jotzen badu, beheko banda gorria (txapa) edo goikoa (kanpora) jotzen badu, alboko hormen goiko banda gorria edo sabaia jotzen badu, lerro laburraren aurretik erortzen bada (frontisetik gertuena dagoena) edo <i>bigarren botea baino lehen itzultzen ez baduzu</i>. Airean (boleaz) edo bote baten ondoren jo dezakezu.</p>
  <p><b>Sakea:</b> pilotak bigarren lerro zuria pasatu ondoren bota behar du. Bi falta, tanto bat arerioarentzat.</p>
- <p><b>Kontrolak:</b> mugitu WASD edo geziekin (mugikorrean, joystickarekin). <b>Mantendu sakatuta golpea</b> (Zuriunea / F / ESKU botoia) eta <b>askatu</b> pilota zure eskura heltzen denean. Zure buruaren gaineko barrak indarra adierazten du: <b>berdea = leuna</b> (pilota frontisaren ondoan erortzen da, korrika joan behar duzu), <b>horia = normala</b>, <b>gorria = indartsua</b> (azkarra eta sakona, baina zehaztasun gutxiagokoa). Norabidearekin tiroa aukeratzen duzu: ezkerrera edo eskuinera gurutzatzeko, <b>gora</b> globo baterako, <b>behera</b> tiro lau baterako.</p>
+ <p><b>Kontrolak:</b> mugitu WASD edo geziekin (mugikorrean, joystickarekin). <b>Mantendu sakatuta golpea</b> (Zuriunea / F / ESKU botoia) eta <b>askatu</b> pilota zure eskura heltzen denean. Zure buruaren gaineko barrak indarra adierazten du: <b>berdea = leuna</b> (pilota frontisaren ondoan erortzen da, korrika joan behar duzu), <b>horia = normala</b>, <b>gorria = indartsua</b> (azkarra eta sakona, baina zehaztasun gutxiagokoa). Norabidearekin tiroa aukeratzen duzu: ezkerrera edo eskuinera gurutzatzeko, <b>gora</b> globo baterako, <b>behera</b> tiro lau baterako. <b>Behera eta alde batera</b> batera eginda <b>moztua</b> egiten duzu: pilota zabaldu eta hormari itsatsita geratzen da.</p>
+ <p><b>Bikoteka:</b> «Partida azkarra»n aukeratu «Bikoteka» Anerekin bi arerioren kontra jokatzeko. Zure lagunak frontisetik gertu botatzen diren pilotak hartzen ditu; zuk, atzekoak.</p>
+ <p><b>Entrenatu eta eguneko erronka:</b> «Entrenatu»n bakarrik jokatzen duzu frontisaren kontra boladarik luzeena egiteko. Egunero erronka berri bat dago menuan: gainditu zure egun-bolada luzatzeko.</p>
  <p><b>Online:</b> sakatu «Online lagun batekin». Batek partida sortzen du eta kodea (edo esteka) bidaltzen dio besteari. Partida sortzen duena gorria da; sartzen dena, urdina. Kontrolak jokalari bakarrekoak dira.</p>
  <p><b>Bi jokalari (teklatua):</b> J1 gorria = WASD + F · J2 urdina = geziak + Enter (mantendu eta askatu, J1ek bezala).</p>
  <p><b>Instalatu:</b> nabigatzailearen menuan aukeratu «Hasierako pantailara gehitu» edo «Aplikazioa instalatu»; pantaila osoan irekiko da.</p>`
@@ -639,6 +649,8 @@ function setLang(l){
  LANG=l;S.lang=l;save();applyLang();try{buildBG()}catch(e){}
  if(!$('camp').classList.contains('hidden'))buildCamp();
  if(!$('quick').classList.contains('hidden'))buildQuick();
+ if(!$('stats').classList.contains('hidden'))buildStats();
+ if(!$('daily').classList.contains('hidden'))openDaily();
 }
 /* ===== 5. ESTADO DEL PARTIDO ===== */
 const NET={role:null,open:false,tx:null,conn:null,peer:null,code:'',close(){},send(m){if(this.open&&this.tx)this.tx(m)}};
@@ -710,7 +722,7 @@ function strike(i,aimX,aimY,qIn,isServe,errX,pw){
  b.spin=(!isServe&&tier!==0&&human&&Math.abs(aimX)>.5&&aimY<-.4)?Math.sign(aimX)*(tier===2?1:.75):0;
  b.phase='toFront';b.last=i&1;b.bounces=0;b.serve=!!isServe;b.drop=tier===0;GM.rallyHits++;
  rallyTalk();
- {const sd=i&1;GM.st.hits[sd]++;if(!isServe){if(tier===2)GM.st.strong[sd]++;if(tier===0)GM.st.drop[sd]++}}
+ if(!(GM.pairs&&i===2)){const sd=i&1;GM.st.hits[sd]++;if(!isServe){if(tier===2)GM.st.strong[sd]++;if(tier===0)GM.st.drop[sd]++}}
  if(i===0&&GM.vs!=='2p')buzz(tier===2?[30,20,15]:tier===0?8:16);
  p.swing=Math.max(p.swing,.12);
  const vol=tier===0?.3:tier===1?.5+.4*q:1.1;
@@ -824,7 +836,7 @@ function startMatch(opts){
   GM.pl.push(mkPlayer(myCol(),MATE.spd,MATE.reach),mkPlayer('#2250a8',GM.rival2.spd,GM.rival2.reach));
   NAMES[0]=(S.name||t('you'))+' & '+MATE.n;NAMES[1]=GM.rival.n+' & '+GM.rival2.n}
  if(opts.vs==='train'){GM.pl[1].ghost=true;NAMES[0]=t('tr_name');NAMES[1]=t('tr_best');GM.score=[0,S.trainBest||0]}
- $('board').classList.toggle('tr',opts.vs==='train');
+ $('board').classList.toggle('tr',opts.vs==='train');$('board').classList.toggle('pr',GM.pairs);
  showScreen(null);$('hud').classList.remove('hidden');$('ctl').classList.remove('hidden');
  if(opts.vs==='net-host')NET.send({k:'start',t:GM.target});
  $('bpause').classList.toggle('hidden',opts.vs==='net-host');$('bexit').classList.toggle('hidden',opts.vs!=='net-host');
@@ -886,7 +898,7 @@ function endMatch(){
  let tt,s,d,next=false;
  if(GM.vs!=='2p')recordRally(GM.st);
  let nw=[],dOk=false;if(GM.vs==='cpu')dOk=dailyCheck({won:w===0,idx:GM.rivalIdx,diff:GM.diff,opp:GM.score[1],strong:GM.st.strong[0],drop:GM.st.drop[0],best:GM.st.best});
- if(GM.vs==='cpu'||GM.vs==='net-host')nw=recordMatch(GM.st,0,w===0,GM.score[0],GM.score[1],GM.vs==='net-host',w===0&&GM.vs==='cpu'&&GM.camp&&GM.rivalIdx===3,w===0&&GM.vs==='cpu'&&!GM.camp&&GM.rivalIdx===3&&S.diff===2);
+ if(GM.vs==='cpu'||GM.vs==='net-host')nw=recordMatch(GM.st,0,w===0,GM.score[0],GM.score[1],GM.vs==='net-host',w===0&&GM.vs==='cpu'&&GM.camp&&GM.rivalIdx===3,w===0&&GM.vs==='cpu'&&!GM.camp&&GM.rivalIdx===3&&GM.diff===2);
  if(GM.vs==='net-host'){tt=w===0?t('e_youwin'):t('e_friendwins');s=GM.score[0]+' — '+GM.score[1];d=w===0?t('d_friendlost'):t('d_friendwon');NET.send({k:'end',w,sc:GM.score.slice(),st:GM.st})}
  else if(GM.vs==='2p'){tt=t('e_pwin',w+1);s=GM.score[0]+' — '+GM.score[1];d=t('d_2p')}
  else if(w===0){
@@ -903,7 +915,7 @@ function endMatch(){
 function placeCtl(){ // en móvil vertical: botones pegados al borde derecho y marcador lo más grande que quepa a su izquierda
  const c=$('ctl'),bd=$('board'),hd=$('hud');
  if(matchMedia('(max-width:600px) and (min-height:521px)').matches&&bd.offsetWidth>0){
-  const cw=c.offsetWidth>20?c.offsetWidth:112,avail=innerWidth-8-6-cw-8,s=Math.max(.5,Math.min(.9,avail/bd.offsetWidth));
+  const cw=c.offsetWidth>20?c.offsetWidth:112,avail=innerWidth-8-6-cw-8,s=Math.max(.4,Math.min(.9,avail/bd.offsetWidth));
   bd.style.transform='scale('+s+')';bd.style.transformOrigin='top left';hd.style.justifyContent='';hd.style.paddingRight=''}
  else if(matchMedia('(max-height:520px)').matches&&bd.offsetWidth>0&&c.offsetWidth>0){
   // horizontal: el marcador va pegado a los botones (como en vertical), arriba a la derecha
@@ -1194,7 +1206,7 @@ function netTick(){
  }
 }
 function guestStart(tg){
- initAudio();GM.vs='net-guest';GM.camp=false;GM.target=tg;GM.score=[0,0];GM.server=0;GM.faults=0;GM.parts.length=0;GM.rings.length=0;GM.trail.length=0;
+ initAudio();GM.vs='net-guest';GM.camp=false;GM.pairs=false;$('board').classList.remove('tr','pr');GM.target=tg;GM.score=[0,0];GM.server=0;GM.faults=0;GM.parts.length=0;GM.rings.length=0;GM.trail.length=0;
  GM.pl=[mkPlayer('#b3261e',6.1,1.6),mkPlayer('#2250a8',6.1,1.6)];NAMES[0]=t('friend');NAMES[1]=S.name||t('you');wakeOn();
  GM.mode='serve';GM.slow=0;IN[0].down=false;IN[0].hit=false;
  showScreen(null);$('hud').classList.remove('hidden');$('ctl').classList.remove('hidden');$('bpause').classList.add('hidden');$('bexit').classList.remove('hidden');
@@ -1336,7 +1348,7 @@ function buildQuick(){
 }
 function toMenu(){
  campLabel();wakeOff();NET.close();NET.role=null;NET.open=false;NET.tx=null;NET.conn=null;$('bexit').classList.add('hidden');$('bpause').classList.remove('hidden');
- GM.mode='menu';GM.vs='cpu';GM.pl=[];GM.trail.length=0;$('hud').classList.add('hidden');$('ctl').classList.add('hidden');$('sub').classList.add('hidden');showScreen('menu');
+ GM.mode='menu';GM.vs='cpu';GM.pairs=false;GM.pl=[];$('board').classList.remove('tr','pr');$('kant').classList.remove('show');GM.trail.length=0;$('hud').classList.add('hidden');$('ctl').classList.add('hidden');$('sub').classList.add('hidden');showScreen('menu');
 }
 function pause(on){
  if(GM.vs==='net-host'||GM.vs==='net-guest')return;
