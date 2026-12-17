@@ -11,6 +11,8 @@
 <style>
 :root{--wood:#5a3a1e;--wood2:#7a4f2a;--cream:#efe6cf;--red:#b3261e;--green:#1f5a3d;--ink:#2a1a0c}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Con "reducir movimiento" (animaciones de Windows desactivadas) los avisos deben verse igual: solo aparecen y desaparecen, sin movimiento */
+@media (prefers-reduced-motion:reduce){#banner.show{transform:none;animation:rmf 1.3s linear forwards!important}#kant.show{animation:rmf 2.1s linear forwards!important}#toast.show{animation:rmf 3.6s linear forwards!important}.bbar b{width:100%}@keyframes rmf{0%,85%{opacity:1}100%{opacity:0}}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#0c0a08;font-family:'Oswald','Arial Narrow',sans-serif;color:var(--cream);touch-action:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
