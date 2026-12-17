@@ -20,10 +20,15 @@ Juego de **pelota mano en trinquete** para navegador. Un solo archivo HTML, sin 
 - **Música y efectos** se activan por separado; en el móvil vibra al golpear y mantiene la pantalla encendida.
 - Funciona en ordenador y móvil (joystick y botón táctiles).
 - **Tutorial** de 3 pasos la primera vez, **repetición en cámara lenta** de los rallies largos y marca de bote más visible.
+- **Modo parejas (2 contra 2)** en partido rápido: tú y Ane contra dos rivales, con reparto de zonas delantero/zaguero.
+- **Reto diario**: un reto distinto cada día (igual para todos) con racha de días seguidos.
+- **Cortada**: golpea con el joystick abajo y a un lado para que la pelota se abra y se pegue a la pared.
+- **Kantari**: canta el tanteo tras cada tanto y avisa del tanto de partido; comentarios en los peloteos largos.
+- **Compartir resultado**: al acabar, genera una imagen con el marcador y tus estadísticas para mandarla.
 - **Modo entrenamiento**: solo contra el frontis, con racha de golpes y récord.
 - **Ajustes**: música, efectos, vibración, idioma, repeticiones, calidad gráfica (modo ahorro a 30 fps), modo zurdo y tamaño de los controles táctiles.
 - **Tu pelotari**: elige nombre y color de faja y txapela.
-- **Logros y estadísticas**: 12 logros (txapeldun, imbatible, racha de 30…) y totales de partidos, golpes y tantos.
+- **Logros y estadísticas**: 14 logros (txapeldun, imbatible, racha de 30…) y totales de partidos, golpes y tantos.
 - **Online más robusto**: aviso de conexión inestable, botón Reintentar y compartir enlace.
 - **Instalable como app** (PWA, pantalla completa): botón "Instalar como app" en el menú cuando el navegador lo permite, y botón de pantalla completa.
 
